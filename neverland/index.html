@@ -56,7 +56,8 @@ main{flex:1;min-height:0;width:100%;padding-bottom:10px}
 .sec .head{position:absolute;top:12px;right:20px;display:flex;align-items:baseline;gap:6px;z-index:4}
 .sec .head .en{font-family:var(--font-cute);font-size:21px;font-weight:800}
 .sec .head .cn{font-size:11px;color:var(--ink-soft)}
-.learn .head .en{color:#4a7dd8}.life .head .en{color:#3fae6a}
+.learn .head .en{color:#4A90D9}.life .head .en{color:#5FBF8F}
+.learn .chip .nm{color:#4A90D9}.life .chip .nm{color:#5FBF8F}
 .sec.life .head{left:20px;right:auto}
 /* 装饰：吊床绳穿框绑住 Learn，猫塔搭在 Life 框沿 */
 .dec{position:absolute;pointer-events:none;z-index:3;filter:drop-shadow(0 4px 10px rgba(200,160,190,.18))}
@@ -71,21 +72,22 @@ main{flex:1;min-height:0;width:100%;padding-bottom:10px}
 .chip .ic{font-size:23px;line-height:1}
 .chip .nm{font-size:15px;font-weight:700;color:var(--ink);white-space:nowrap}
 .chip .ds{font-size:10px;color:var(--ink-soft);margin-top:1px}
-/* Work 折叠：猫窝 */
-.bedcard{margin:8px auto 0;width:100px;text-align:center;position:relative;cursor:pointer;transform:rotate(-1.5deg);border:0;background:none;padding:0}
+/* Work 折叠：猫窝常驻打底，点击展开/收回一个透明框（两个标签上下叠） */
+.career-zone{margin:10px auto 0;width:100%;display:flex;flex-direction:column;align-items:center}
+.bedcard{width:100px;text-align:center;position:relative;cursor:pointer;transform:rotate(-1.5deg);border:0;background:none;padding:0}
 .bedcard img{width:84px;display:block;filter:drop-shadow(0 6px 12px rgba(180,150,90,.28))}
 .bed-hint{display:none;font:800 11px/1 var(--font-body);color:var(--yellow-deep);letter-spacing:1px;margin-top:2px}
-.career-exp{display:none;margin-top:4px}
-.career-exp .gt{text-align:center;font:800 14px/1.2 var(--font-cute);color:var(--yellow-deep);margin-bottom:5px}
-.career-exp .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.ccard{border-radius:26px 34px 26px 34px / 34px 26px 34px 26px;padding:12px 8px;text-align:center;text-decoration:none;display:block;background:rgba(255,244,214,.42);border:1.5px solid rgba(255,255,255,.7);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transform:rotate(-1.5deg) translateY(2px);color:var(--ink);transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
-.ccard:nth-child(2){transform:rotate(1.8deg) translateY(4px)}
+.bed-hint .hint-fold{display:none}
+body.expanded .bed-hint .hint-open{display:none}
+body.expanded .bed-hint .hint-fold{display:inline}
+.career-panel{display:none;width:min(320px,88%);margin-top:-6px;border-radius:38px 30px 44px 34px / 30px 44px 34px 38px;padding:16px 14px 14px;position:relative;transform:rotate(.4deg)}
+body.expanded .career-panel{display:grid;grid-template-columns:1fr;gap:11px}
+body.expanded #home{overflow-y:auto;-webkit-overflow-scrolling:touch}
+.ccard{border-radius:26px 34px 26px 34px / 34px 26px 34px 26px;padding:12px 10px;text-align:center;text-decoration:none;display:block;background:rgba(255,246,216,.5);border:1.5px solid rgba(255,255,255,.72);transform:rotate(-1.2deg);color:var(--ink);transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
+.ccard:nth-child(2){transform:rotate(1.5deg)}
 .ccard:hover{transform:rotate(0) translateY(-2px) scale(1.03)}
-.ccard .nm{font-size:14px;font-weight:800;color:var(--yellow-deep)}
+.ccard .nm{font-size:14px;font-weight:800;color:var(--yellow-bright)}
 .ccard .ds{font-size:10px;color:#a8835a;margin-top:2px}
-.career-exp .fold{text-align:center;font-size:11px;color:var(--ink-soft);margin-top:6px;cursor:pointer;background:none;border:0}
-body.expanded .bedcard{display:none}
-body.expanded .career-exp{display:block}
 .toast{position:fixed;z-index:20;left:50%;bottom:max(20px,calc(env(safe-area-inset-bottom) + 12px));transform:translate(-50%,18px);width:max-content;max-width:min(88vw,520px);padding:11px 18px;border:1px solid rgba(255,255,255,.72);border-radius:18px;background:rgba(107,91,123,.9);color:#fff;box-shadow:0 10px 28px rgba(67,48,80,.28);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);font:700 13px/1.35 var(--font-body);text-align:center;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease}.toast.show{opacity:1;transform:translate(-50%,0)}
 @keyframes letterwave{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(2.5deg)}}@keyframes wiggle{0%,100%{transform:rotate(0) scale(1)}25%{transform:rotate(-9deg) scale(1.12)}60%{transform:rotate(8deg) scale(1.1)}}
 /* ===== 桌面端 ===== */
@@ -114,12 +116,12 @@ main{margin-bottom:0;flex:0 0 auto}
 .chip .ic{font-size:28px}
 .chip .nm{font-size:16px}
 .chip .ds{font-size:11px;margin-top:2px}
-.bedcard{width:200px;margin:26px auto 0}
+.career-zone{margin:26px auto 0}
+.bedcard{width:200px}
 .bedcard img{width:170px;filter:drop-shadow(0 8px 14px rgba(180,150,90,.28))}
 .bed-hint{display:block}
-.career-exp{width:400px;margin:20px auto 0}
-.career-exp .gt{font-size:17px;margin-bottom:10px}
-.ccard{padding:20px 12px;border-radius:32px 42px 32px 42px / 42px 32px 42px 32px}
+body.expanded .career-panel{width:420px;gap:13px;padding:20px 18px 18px;margin-top:4px}
+.ccard{padding:16px 12px;border-radius:32px 42px 32px 42px / 42px 32px 42px 32px}
 .ccard .nm{font-size:17px}
 .ccard .ds{font-size:11px;margin-top:4px}
 }
@@ -151,11 +153,13 @@ main{margin-bottom:0;flex:0 0 auto}
 <a class="chip glass web-card" href="https://gloriaetlaus-coder.github.io/good-day-mvp/"><span class="ic">🪔</span><span><span class="nm">Good Day</span><span class="ds" style="display:block">小工具 · 今天也要开心</span></span></a>
 <button class="chip glass app-card" type="button" data-app="Bless 时令小卡"><span class="ic">🌸</span><span><span class="nm">Bless</span><span class="ds" style="display:block">时令小卡 · 每日一翻</span></span></button>
 </div></div></section>
-<button class="bedcard" type="button" id="bedBtn" aria-label="展开 Work 求职板块"><img src="assets/dec_bed.png" alt=""><span class="bed-hint">· 点我展开 Work ·</span></button>
-<div class="career-exp" id="careerExp"><div class="gt">Career 求职 · get that bag 💼</div><div class="row">
+<div class="career-zone">
+<button class="bedcard" type="button" id="bedBtn" aria-label="展开/收起 Work 求职板块"><img src="assets/dec_bed.png" alt=""><span class="bed-hint"><span class="hint-open">· 点我展开 Work ·</span><span class="hint-fold">· 点我收回 Work ·</span></span></button>
+<div class="career-panel glass" id="careerPanel">
 <a class="ccard web-card" href="https://gloriaetlaus-coder.github.io/jobkit/job_board.html"><span class="nm">Job Kit</span><span class="ds" style="display:block">求职看板 · 冲鸭</span></a>
 <a class="ccard web-card" href="https://gloriaetlaus-coder.github.io/career/"><span class="nm">Resume</span><span class="ds" style="display:block">个人简历网站 · 我是谁</span></a>
-</div><button class="fold" type="button" id="careerFold">· 收起，猫猫继续睡 ·</button></div>
+</div>
+</div>
 </div></main></div></div><iframe id="frame" title="Neverland 子页面"></iframe></div><div class="scrim" id="scrim"></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 (function(){var frame=document.getElementById('frame'),home=document.getElementById('home'),railItems=Array.prototype.slice.call(document.querySelectorAll('.rail-item')),openBtn=document.querySelector('.rail-open'),toast=document.getElementById('toast'),toastTimer=0,dragState=null,suppressClick=false;
@@ -166,8 +170,7 @@ function findRail(url){return railItems.filter(function(r){return r.getAttribute
 function showToast(appName){window.clearTimeout(toastTimer);toast.textContent='在 Muse App 的构件列表里打开「'+appName+'」';toast.classList.add('show');toastTimer=window.setTimeout(function(){toast.classList.remove('show')},2600)}
 function burstBubbles(x,y){for(var i=0;i<18;i++){(function(delay){window.setTimeout(function(){var b=document.createElement('div'),s=9+Math.random()*24;b.className='spark-bubble';b.style.width=s+'px';b.style.height=s+'px';b.style.left=x+Math.random()*30-15+'px';b.style.top=y+Math.random()*18-9+'px';b.style.setProperty('--dx',Math.random()*100-50+'px');b.style.setProperty('--dy',-80-Math.random()*150+'px');b.style.setProperty('--dur',1.5+Math.random()*1.3+'s');document.body.appendChild(b);window.setTimeout(function(){b.remove()},3200)},delay)})(i*48)}}
 document.querySelector('.rail-fold').addEventListener('click',collapseRail);document.querySelector('.rail-title').addEventListener('click',function(e){e.preventDefault();showHome()});railItems.forEach(function(el){el.addEventListener('click',function(e){e.preventDefault();showTarget(el.getAttribute('data-url'),el)})});document.querySelectorAll('.web-card').forEach(function(el){el.addEventListener('click',function(e){e.preventDefault();var url=el.getAttribute('href');showTarget(url,findRail(url))})});document.querySelectorAll('.app-card').forEach(function(el){el.addEventListener('click',function(){showToast(el.getAttribute('data-app'))})});document.getElementById('scrim').addEventListener('click',collapseRail);
-document.getElementById('bedBtn').addEventListener('click',function(e){document.body.classList.add('expanded');burstBubbles(e.clientX||window.innerWidth/2,e.clientY||window.innerHeight-80)});
-document.getElementById('careerFold').addEventListener('click',function(){document.body.classList.remove('expanded')});
+document.getElementById('bedBtn').addEventListener('click',function(e){var open=document.body.classList.toggle('expanded');if(open)document.querySelector('.career-zone').scrollIntoView({behavior:'smooth',block:'nearest'});burstBubbles(e.clientX||window.innerWidth/2,e.clientY||window.innerHeight-80)});
 var POS_KEY='neverlandRailOpenPos';
 /* 恢复泡泡位置（贴边锚定：记"离哪条边多近"，换屏幕尺寸/横竖屏也不跑丢） */
 function restoreBubblePos(){try{var saved=JSON.parse(localStorage.getItem(POS_KEY)||'null');if(!saved||!saved.h)return;var bw=openBtn.offsetWidth||52,bh=openBtn.offsetHeight||52,w=window.innerWidth,h=window.innerHeight;var x=(saved.h==='l')?saved.hd:(w-bw-saved.hd);var y=(saved.v==='t')?saved.vd:(h-bh-saved.vd);x=Math.min(Math.max(4,x),w-bw-4);y=Math.min(Math.max(4,y),h-bh-4);openBtn.style.left=x+'px';openBtn.style.top=y+'px'}catch(err){}}
