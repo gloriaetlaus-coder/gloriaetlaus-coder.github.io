@@ -299,7 +299,7 @@ button{-webkit-tap-highlight-color:transparent;}
   padding:9px 12px;font-size:14px;font-weight:700;color:var(--ink);
   box-shadow:0 1px 2px rgba(28,25,23,.05);cursor:pointer;font-family:inherit;white-space:nowrap;
 }
-/* 年份/月份框放在日期横向滚动区里面，不固定、不吸顶，滑动日期时跟着一起滑走；字号与日期一致。 */
+/* 年份/月份框固定在日期轨左端、日期横向滚动区外侧，永远留在屏幕内；字号与日期一致。 */
 @media (max-width:860px){
   .month-pin.month-badge{font-size:16px;padding:9px 12px;}
 }
@@ -327,15 +327,18 @@ button{-webkit-tap-highlight-color:transparent;}
 .month-check{font-size:13px;color:var(--accent);}
 .date-chip.is-empty{color:var(--muted);font-weight:400;}
 
-/* ---- 日期轨滑动手势：年份/月份徽章淡出收起 / 淡入出现 ---- */
-.month-pin.month-badge{
-  max-width:220px;overflow:hidden;
-  transition:opacity .28s ease,max-width .28s ease,padding-left .28s ease,padding-right .28s ease,margin-right .28s ease,border-width .28s ease;
+/* ---- 日期轨滑动手势：年份/月份徽章在原地收起 / 展开 ----
+   徽章包在 .rail-badges 里、位于日期滚动条外侧，滑动时不跟着滚走；
+   向左滑（翻看更新的日期）整组收起、日期条占满整行，向右滑（回看旧日期）整组展开。 */
+.rail-badges{
+  display:flex;gap:8px;align-items:center;flex:0 0 auto;overflow:hidden;
+  max-width:280px;opacity:1;
+  transition:opacity .25s ease,max-width .25s ease,margin-right .25s ease;
 }
-.date-rail.badges-collapsed .month-pin.month-badge{
-  opacity:0;max-width:0;padding-left:0;padding-right:0;margin-right:-8px;
-  border-left-width:0;border-right-width:0;pointer-events:none;
+.date-rail.badges-collapsed .rail-badges{
+  opacity:0;max-width:0;margin-right:-8px;pointer-events:none;
 }
+.rail-badges .month-pin.month-badge{flex:0 0 auto;}
 
 /* ---- 语言切换收紧：短标签 CN+EN / EN / CN ---- */
 .mode-switch{padding:2px;gap:2px;}
@@ -1571,11 +1574,14 @@ function renderDateRail(){
   yearArrow.textContent = '▾';
   yearBtn.appendChild(yearLabel);
   yearBtn.appendChild(yearArrow);
+  var badgesWrap = document.createElement('div');
+  badgesWrap.className = 'rail-badges';
+  dateRail.appendChild(badgesWrap);
   var chips = document.createElement('div');
   chips.className = 'date-chips';
   dateRail.appendChild(chips);
   yearBtn.addEventListener('click', function(e){ e.stopPropagation(); toggleMonthMenu('year', yearBtn); });
-  chips.appendChild(yearBtn);
+  badgesWrap.appendChild(yearBtn);
   yearBtnEl = yearBtn;
   var month = document.createElement('button');
   month.type = 'button';
@@ -1592,7 +1598,7 @@ function renderDateRail(){
   month.appendChild(monthLabel);
   month.appendChild(monthArrow);
   month.addEventListener('click', function(e){ e.stopPropagation(); toggleMonthMenu('month', month); });
-  chips.appendChild(month);
+  badgesWrap.appendChild(month);
   monthBtnEl = month;
   var activeChip = null;
   for(var d=1; d<=days; d++){
@@ -1609,9 +1615,11 @@ function renderDateRail(){
       if(key===day) activeChip = b;
     })(d);
   }
+  attachChipsScroll(chips);
   if(activeChip){
     var need = activeChip.offsetLeft + activeChip.offsetWidth - chips.clientWidth + 8;
-    /* 小幅溢出时不滚动：年份框在静止时必须完整显示，选中日期可随手滑一下再看全。 */
+    /* 小幅溢出时不滚动：选中日期可随手滑一下再看全。 */
+    railProgScrollAt = Date.now();
     chips.scrollLeft = (need <= 48 ? 0 : need);
   }
 }
@@ -1621,8 +1629,16 @@ dateRail.addEventListener('wheel', function(e){
   stepDay(e.deltaY > 0 ? 1 : -1);
 }, {passive:false});
 
-/* 触摸滑动手势（仅触摸，不影响鼠标滚轮与点击）：在日期轨上从右往左滑收起年份/月份徽章，
-   从左往右滑重新显示；只控制徽章显隐，不改动当前选中的日期与月份；菜单打开时不收起。 */
+/* 日期轨滑动手势：徽章固定在滚动区外侧、永远在屏幕内，滑动方向直接控制它在原地收起/展开。
+   手指从右往左滑（翻看更新的日期）→ 收起年份/月份徽章，日期条占满整行；
+   手指从左往右滑（回看更早的日期）→ 徽章重新展开，方便停下来点开选年月。
+   两路信号任一生效即可：触摸移动方向 + 日期条自身的滚动方向（触摸被系统滚动接管时兜底）；
+   只控制徽章显隐，不改动当前选中的日期与月份；年月菜单打开时不收起。 */
+var railProgScrollAt = 0;
+function setBadgesCollapsed(collapsed){
+  if(collapsed && monthMenu.style.display === 'block') return;
+  dateRail.classList.toggle('badges-collapsed', collapsed);
+}
 var railTouch = null;
 dateRail.addEventListener('touchstart', function(e){
   if(e.touches.length !== 1){ railTouch = null; return; }
@@ -1632,16 +1648,23 @@ dateRail.addEventListener('touchmove', function(e){
   if(!railTouch || e.touches.length !== 1) return;
   var dx = e.touches[0].clientX - railTouch.x;
   var dy = e.touches[0].clientY - railTouch.y;
-  if(Math.abs(dx) < 24 || Math.abs(dx) <= Math.abs(dy)) return;
-  if(dx < 0){
-    if(monthMenu.style.display === 'block') return;
-    dateRail.classList.add('badges-collapsed');
-  } else {
-    dateRail.classList.remove('badges-collapsed');
-  }
+  if(Math.abs(dx) < 16 || Math.abs(dx) <= Math.abs(dy)) return;
+  setBadgesCollapsed(dx < 0);
 }, {passive:true});
 dateRail.addEventListener('touchend', function(){ railTouch = null; }, {passive:true});
 dateRail.addEventListener('touchcancel', function(){ railTouch = null; }, {passive:true});
+function attachChipsScroll(chips){
+  var lastLeft = null;
+  chips.addEventListener('scroll', function(){
+    var now = chips.scrollLeft;
+    if(lastLeft === null){ lastLeft = now; return; }
+    var delta = now - lastLeft;
+    lastLeft = now;
+    if(Date.now() - railProgScrollAt < 600) return;
+    if(delta > 2) setBadgesCollapsed(true);
+    else if(delta < -2) setBadgesCollapsed(false);
+  }, {passive:true});
+}
 
 function stepDay(dir){
   var ym = parseMonthKey(selectedMonth);
