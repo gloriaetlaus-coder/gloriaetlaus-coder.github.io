@@ -18,8 +18,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#FFF8E7">
 <style>
-:root{color-scheme:light dark;--rail-w:200px;--cream:#FFF8E7;--home-bg:linear-gradient(135deg,#FFE9F0 0%,#F3ECFF 34%,#FFF6DC 66%,#E4F0FF 100%);--ink:#6B5B7B;--ink-soft:#8A7A96;--pink-deep:#E86A9A;--lavender:#9B7EDE;--glass-line:rgba(255,255,255,.68);--card-text:#9A8FAB;--frame-bg:#fff;--font-cute:"Baloo 2","ZCOOL KuaiLe",ui-rounded,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;--font-body:"Nunito","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;--yellow-bright:#FCDA65;--yellow-deep:#C9A227}
-@media(prefers-color-scheme:dark){:root{--cream:#241D2A;--home-bg:linear-gradient(135deg,#392631 0%,#302947 34%,#393224 66%,#263546 100%);--ink:#F3EAF8;--ink-soft:#D2C3DB;--glass-line:rgba(255,255,255,.18);--card-text:#D2C3DB;--frame-bg:#241D2A}}
+:root{color-scheme:light dark;--rail-w:200px;--cream:#FFF8E7;--home-bg:linear-gradient(135deg,#FFE9F0 0%,#F3ECFF 34%,#FFF6DC 66%,#E4F0FF 100%);--ink:#6B5B7B;--ink-soft:#7A5C9E;--pink-deep:#E86A9A;--lavender:#9B7EDE;--glass-line:rgba(255,255,255,.68);--card-text:#9A8FAB;--frame-bg:#fff;--font-cute:"Baloo 2","ZCOOL KuaiLe",ui-rounded,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;--font-body:"Nunito","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;--yellow-bright:#FCDA65;--yellow-deep:#C9A227}
+@media(prefers-color-scheme:dark){:root{--cream:#241D2A;--home-bg:linear-gradient(135deg,#392631 0%,#302947 34%,#393224 66%,#263546 100%);--ink:#F3EAF8;--ink-soft:#DFD0F0;--glass-line:rgba(255,255,255,.18);--card-text:#D2C3DB;--frame-bg:#241D2A}}
 *{margin:0;padding:0;box-sizing:border-box}html,body{width:100%;height:100%}body{font-family:var(--font-body);background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased;overflow:hidden}button,a{-webkit-tap-highlight-color:transparent}
 .rail{position:fixed;inset:0 auto 0 0;width:var(--rail-w);background:rgba(255,255,255,.38);backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%);border-right:1px solid rgba(255,255,255,.65);box-shadow:inset -1px 0 0 rgba(255,255,255,.35);display:flex;flex-direction:column;padding:20px 14px;gap:8px;z-index:8;transition:transform .25s cubic-bezier(.34,1.56,.64,1);overflow:hidden}body.rail-collapsed .rail{transform:translateX(-100%)}.rail-head{display:flex;justify-content:flex-end}.rail-fold{border:0;background:none;cursor:pointer;font:700 18px/1 var(--font-cute);color:#C9B6D9;padding:6px 9px;border-radius:9px}.rail-fold:hover{color:var(--lavender);transform:rotate(90deg) scale(1.15)}.rail-title,.rail-item{display:flex;align-items:center;gap:9px;padding:11px 14px;border-radius:18px;font:700 14px/1.25 var(--font-body);color:var(--ink);text-decoration:none;cursor:pointer;white-space:nowrap;background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.65);backdrop-filter:blur(12px) saturate(160%);-webkit-backdrop-filter:blur(12px) saturate(160%);transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .18s ease,color .18s ease,background .18s ease}.rail-title{justify-content:center;font:700 17px var(--font-cute);color:var(--lavender);background:rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 4px 14px rgba(255,182,193,.35)}.rail-item:hover{transform:translateY(-2px) rotate(-1deg);background:rgba(255,255,255,.62);color:var(--pink-deep);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 5px 14px rgba(255,182,193,.4)}.rail-item.active{background:rgba(255,240,244,.7);border-color:rgba(255,182,193,.8);color:var(--pink-deep)}.rico{display:inline-flex;width:1.35em;justify-content:center;font-size:1.05em;flex-shrink:0}.rail-open{display:none;position:fixed;top:14px;left:14px;width:52px;height:52px;z-index:9;border:1px solid rgba(255,255,255,.7);border-radius:18px;background:rgba(255,255,255,.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);cursor:pointer;font-size:27px;line-height:48px;text-align:center;touch-action:none;box-shadow:0 6px 18px rgba(107,91,123,.18)}body.rail-collapsed .rail-open{display:block}
 .spark-bubble{position:fixed;z-index:12;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0%,rgba(255,255,255,.35) 30%,rgba(203,184,255,.3) 62%,rgba(255,182,193,.22) 100%);border:1px solid rgba(255,255,255,.75);box-shadow:0 0 10px rgba(255,255,255,.5),inset 0 0 6px rgba(255,255,255,.5);animation:bubble-rise var(--dur,2s) cubic-bezier(.22,.6,.36,1) forwards}@keyframes bubble-rise{0%{transform:translate(0,0) scale(.25);opacity:0}14%{opacity:.95}70%{opacity:.7}100%{transform:translate(var(--dx,0),var(--dy,-120px)) scale(1);opacity:0}}
@@ -53,7 +53,7 @@ main{flex:1;min-height:0;width:100%;padding-bottom:10px}
 .sec.learn .frame{padding-top:116px}
 .sec.life{margin-top:70px}
 .sec.life .frame{border-radius:30px 48px 34px 52px / 48px 30px 52px 34px;transform:rotate(.5deg);padding-top:84px;padding-bottom:12px}
-.sec .head{position:absolute;top:12px;right:20px;display:flex;align-items:baseline;gap:6px;z-index:4}
+.sec .head{position:absolute;top:-7px;right:20px;display:flex;align-items:baseline;gap:6px;z-index:4}
 .sec .head .en{font-family:var(--font-cute);font-size:21px;font-weight:800}
 .sec .head .cn{font-size:11px;color:var(--ink-soft)}
 .learn .head .en{color:#4A90D9}.life .head .en{color:#5FBF8F}
@@ -64,24 +64,21 @@ main{flex:1;min-height:0;width:100%;padding-bottom:10px}
 .learn .dec{top:-46px;left:4px;width:138px}
 .life .dec{top:-80px;right:0;width:96px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;padding:0 4px}
-.chip{border-radius:22px 30px 24px 32px / 30px 22px 32px 24px;padding:13px;display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);cursor:pointer;transform:rotate(2deg) translateY(5px);transition:transform .2s cubic-bezier(.34,1.56,.64,1),background .2s ease,box-shadow .2s ease}
+.chip{border-radius:22px 30px 24px 32px / 30px 22px 32px 24px;padding:13px;display:flex;align-items:center;gap:10px;text-align:left;font-family:inherit;appearance:none;text-decoration:none;color:var(--ink);cursor:pointer;transform:rotate(2deg) translateY(5px);transition:transform .2s cubic-bezier(.34,1.56,.64,1),background .2s ease,box-shadow .2s ease}
 .chip:nth-child(2){transform:rotate(-2.2deg) translateY(10px);border-radius:30px 22px 32px 24px / 24px 32px 22px 30px}
 .chip:nth-child(3){transform:rotate(1.6deg) translateY(4px);border-radius:26px 34px 20px 30px / 34px 26px 30px 20px}
 .chip:nth-child(4){transform:rotate(-1.8deg) translateY(9px);border-radius:32px 24px 30px 20px / 22px 32px 24px 30px}
 .chip:hover,.chip:focus-visible{transform:rotate(0) translateY(-3px) scale(1.03)!important;background:rgba(255,255,255,.55);outline:none}
-.chip .ic{font-size:23px;line-height:1}
+.chip .ic{font-size:23px;line-height:1;display:inline-flex;width:1.4em;justify-content:center;flex-shrink:0}
 .chip .nm{font-size:15px;font-weight:700;color:var(--ink);white-space:nowrap}
 .chip .ds{font-size:10px;color:var(--ink-soft);margin-top:1px}
 /* Work 模态浮层：iOS/Mac 原生文件夹式——点猫窝 → 整页高斯模糊 + 居中弹层，页面不推动、不拓宽、不滚动 */
 .career-zone{margin:10px auto 0;width:100%;display:flex;flex-direction:column;align-items:center}
 .bedcard{width:100px;text-align:center;position:relative;cursor:pointer;transform:rotate(-1.5deg);border:0;background:none;padding:0}
 .bedcard img{width:84px;display:block;filter:drop-shadow(0 6px 12px rgba(180,150,90,.28))}
-.bed-hint{display:none;font:800 11px/1 var(--font-body);color:var(--yellow-deep);letter-spacing:1px;margin-top:2px}
 .career-overlay{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(46,33,62,.30);backdrop-filter:blur(16px) saturate(135%);-webkit-backdrop-filter:blur(16px) saturate(135%)}
 body.work-open .career-overlay{display:flex;animation:overlay-in .2s ease both}
 .career-modal{position:relative;width:min(420px,92vw);border-radius:40px 34px 46px 36px / 34px 46px 36px 40px;padding:30px 22px 22px;transform:rotate(-.5deg);box-shadow:0 26px 64px rgba(70,50,90,.34);animation:modal-in .3s cubic-bezier(.34,1.56,.64,1) both}
-.modal-close{position:absolute;top:14px;right:16px;width:34px;height:34px;border:1px solid rgba(255,255,255,.8);border-radius:50%;background:rgba(255,255,255,.55);color:var(--ink-soft);font:700 22px/1 var(--font-body);cursor:pointer;display:flex;align-items:center;justify-content:center}
-.modal-close:hover{background:rgba(255,255,255,.88);color:var(--ink)}
 .modal-title{text-align:center;font:800 25px var(--font-cute);color:var(--yellow-bright);margin:0 0 18px}
 .modal-sub{display:block;font:700 11px var(--font-body);color:var(--ink-soft);margin-top:3px;letter-spacing:1px}
 .modal-cards{display:flex;flex-direction:column;gap:12px}
@@ -113,10 +110,10 @@ main{margin-bottom:0;flex:1;min-height:0}
 .sec.learn .frame{padding-top:30px}
 .sec.life{margin-top:56px}
 .sec.life .frame{border-radius:40px 60px 42px 62px / 60px 40px 62px 42px;padding-top:24px;padding-bottom:24px}
-.sec .head{top:16px;right:34px}
+.sec .head{top:-8px;right:34px}
 .sec .head .en{font-size:24px}
 .sec .head .cn{font-size:12px}
-.sec.life .head{left:34px;right:auto}
+.sec.life .head{left:34px;right:auto;top:-14px}
 .learn .dec{top:-160px;left:28px;width:190px}
 .life .dec{top:-148px;right:-104px;width:130px}
 .grid{flex:1;min-height:0;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:16px;margin-top:6px;padding:0 4px}
@@ -128,7 +125,6 @@ main{margin-bottom:0;flex:1;min-height:0}
 .career-zone{position:absolute;top:clamp(26px,6vh,56px);right:clamp(20px,3vw,56px);margin:0;width:auto;z-index:6}
 .bedcard{width:200px}
 .bedcard img{width:170px;filter:drop-shadow(0 8px 14px rgba(180,150,90,.28))}
-.bed-hint{display:block}
 .career-modal{width:min(480px,90vw);gap:13px;padding:32px 26px 26px}
 .ccard{padding:16px 12px;border-radius:32px 42px 32px 42px / 42px 32px 42px 32px}
 .ccard .nm{font-size:17px}
@@ -170,16 +166,16 @@ main{margin-bottom:0;flex:1;min-height:0}
 <button class="chip glass app-card" type="button" data-app="Bless 时令小卡"><span class="ic">🌸</span><span><span class="nm">Bless</span><span class="ds" style="display:block">时令小卡 · 每日一翻</span></span></button>
 </div></div></section>
 <div class="career-zone">
-<button class="bedcard" type="button" id="bedBtn" aria-label="打开 Work 求职板块"><img src="assets/dec_bed.png" alt=""><span class="bed-hint">· 点我打开 Work ·</span></button>
+<button class="bedcard" type="button" id="bedBtn" aria-label="打开 Work 求职板块"><img src="assets/dec_bed.png" alt=""></button>
 </div>
 </div></main></div></div><iframe id="frame" title="Neverland 子页面"></iframe></div><div class="scrim" id="scrim"></div>
-<div class="career-overlay" id="careerOverlay" aria-hidden="true"><div class="career-modal glass" id="careerModal" role="dialog" aria-modal="true" aria-label="Work 求职板块"><button class="modal-close" id="modalClose" type="button" aria-label="关闭 Work">&#10005;</button><div class="modal-title">Work<span class="modal-sub">求职 · 冲鸭 ✦</span></div><div class="modal-cards">
+<div class="career-overlay" id="careerOverlay" aria-hidden="true"><div class="career-modal glass" id="careerModal" role="dialog" aria-modal="true" aria-label="Work 求职板块"><div class="modal-title">Work<span class="modal-sub">求职 · 冲鸭 ✦</span></div><div class="modal-cards">
 <a class="ccard web-card" href="https://gloriaetlaus-coder.github.io/jobkit/job_board.html"><span class="nm">Job Kit</span><span class="ds" style="display:block">求职看板 · 冲鸭</span></a>
 <a class="ccard web-card" href="https://gloriaetlaus-coder.github.io/career/"><span class="nm">Resume</span><span class="ds" style="display:block">个人简历网站 · 我是谁</span></a>
 </div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
-(function(){var frame=document.getElementById('frame'),home=document.getElementById('home'),railItems=Array.prototype.slice.call(document.querySelectorAll('.rail-item')),openBtn=document.querySelector('.rail-open'),toast=document.getElementById('toast'),careerOverlay=document.getElementById('careerOverlay'),modalClose=document.getElementById('modalClose'),toastTimer=0,dragState=null,suppressClick=false;
+(function(){var frame=document.getElementById('frame'),home=document.getElementById('home'),railItems=Array.prototype.slice.call(document.querySelectorAll('.rail-item')),openBtn=document.querySelector('.rail-open'),toast=document.getElementById('toast'),careerOverlay=document.getElementById('careerOverlay'),toastTimer=0,dragState=null,suppressClick=false;
 function closeWork(){document.body.classList.remove('work-open');careerOverlay.setAttribute('aria-hidden','true')}
 function openWork(){document.body.classList.add('work-open');careerOverlay.setAttribute('aria-hidden','false')}
 function collapseRail(){document.body.classList.add('rail-collapsed');document.body.classList.remove('rail-temp-expanded')}
@@ -190,8 +186,7 @@ function showToast(appName){window.clearTimeout(toastTimer);toast.textContent='�
 function burstBubbles(x,y){for(var i=0;i<18;i++){(function(delay){window.setTimeout(function(){var b=document.createElement('div'),s=9+Math.random()*24;b.className='spark-bubble';b.style.width=s+'px';b.style.height=s+'px';b.style.left=x+Math.random()*30-15+'px';b.style.top=y+Math.random()*18-9+'px';b.style.setProperty('--dx',Math.random()*100-50+'px');b.style.setProperty('--dy',-80-Math.random()*150+'px');b.style.setProperty('--dur',1.5+Math.random()*1.3+'s');document.body.appendChild(b);window.setTimeout(function(){b.remove()},3200)},delay)})(i*48)}}
 document.querySelector('.rail-fold').addEventListener('click',collapseRail);document.querySelector('.rail-title').addEventListener('click',function(e){e.preventDefault();showHome()});railItems.forEach(function(el){el.addEventListener('click',function(e){e.preventDefault();showTarget(el.getAttribute('data-url'),el)})});document.querySelectorAll('.web-card').forEach(function(el){el.addEventListener('click',function(e){e.preventDefault();var url=el.getAttribute('href');showTarget(url,findRail(url))})});document.querySelectorAll('.app-card').forEach(function(el){el.addEventListener('click',function(){showToast(el.getAttribute('data-app'))})});document.getElementById('scrim').addEventListener('click',collapseRail);
 document.getElementById('bedBtn').addEventListener('click',function(e){openWork();burstBubbles(e.clientX||window.innerWidth/2,e.clientY||window.innerHeight-80)});
-modalClose.addEventListener('click',closeWork);
-careerOverlay.addEventListener('click',function(e){if(e.target===careerOverlay)closeWork()});
+careerOverlay.addEventListener('click',function(e){if(e.target!==careerOverlay)return;closeWork()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('work-open'))closeWork()});
 var POS_KEY='neverlandRailOpenPos';
 /* 恢复泡泡位置（贴边锚定：记"离哪条边多近"，换屏幕尺寸/横竖屏也不跑丢） */
