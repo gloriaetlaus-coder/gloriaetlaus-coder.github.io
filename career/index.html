@@ -463,6 +463,45 @@
         radial-gradient(circle at 100% 0%, rgba(255,255,255,0.22), rgba(0,0,0,0.6));
     }
 
+    /* ===== 点电话复制 + 已复制提示（仅新增）===== */
+    .contact-item.copy-phone{
+      cursor:pointer;
+      font:inherit;
+      color:inherit;
+      appearance:none;
+      -webkit-appearance:none;
+    }
+    .contact-item.copy-phone .copy-hint{
+      margin-left:6px;
+      font-size:12px;
+      opacity:0.75;
+      white-space:nowrap;
+    }
+    .contact-item.copy-phone:active{ transform:scale(0.97); }
+    .copy-toast{
+      position:fixed;
+      left:50%;
+      bottom:28px;
+      transform:translate(-50%, 16px);
+      padding:10px 18px;
+      border-radius:999px;
+      background:rgba(0,0,0,0.85);
+      color:#ffffff;
+      font-size:15px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.45);
+      opacity:0;
+      visibility:hidden;
+      pointer-events:none;
+      transition:opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+      z-index:999;
+      white-space:nowrap;
+    }
+    .copy-toast.show{
+      opacity:1;
+      visibility:visible;
+      transform:translate(-50%, 0);
+    }
+
     /* ===== 微信二维码弹层（仅新增，不改动按钮任何原有样式）===== */
     .contact-item.wechat{
       position:relative;
@@ -514,14 +553,35 @@
     }
 
     @media (max-width:768px){
+      /* 横向溢出：只在手机端把 html/body/page 都锁住，
+         之前只有 body 写了 overflow-x:hidden，iPhone 上拦不住，
+         扫光、长条这些被推出去的元素还会把页面撑宽、左右乱滑 */
+      html, body{ overflow-x:hidden; overflow-x:clip; }
+      .page{ overflow-x:hidden; overflow-x:clip; }
       .hero-top-row{ flex-direction:column; align-items:center; gap:8px; }
-      .hero .hero-name{ font-size:63px; }
+      .hero .hero-name{ font-size:63px; max-width:100%; }
       .hero-subtitle-en{ letter-spacing:0.14em; font-size:14px; }
       .divider{ width:90%; }
+      /* 英文副标题不再强制一行：手机上放开换行 */
+      .hero-subtitle-en{ white-space:normal; line-height:1.6; max-width:100%; }
+      /* 工作经历 / 项目那几条长 pill 不再强制一行：手机上允许换行居中 */
+      .role-pill, .project-pill{
+        white-space:normal;
+        line-height:1.55;
+        max-width:100%;
+        font-size:15px;
+        padding:8px 16px;
+        text-align:center;
+      }
+      .pill{ max-width:100%; }
+      /* 联系方式三行：不超出屏幕，邮箱长了就断行，电话那行提示可折到第二行 */
+      .contact-item{ max-width:100%; flex-wrap:wrap; }
+      .contact-item a{ overflow-wrap:anywhere; word-break:break-all; }
     }
 
     @media (max-width:360px){
       .hero .hero-name{ font-size:54px; }
+      .contact-item{ font-size:15px; padding:8px 14px; }
     }
   </style>
 </head>
@@ -648,7 +708,7 @@
       <div id="contact" class="timeline-section">
         <h2 class="timeline-title sms-stack d1">联系方式</h2>
         <div class="contact-list">
-          <div class="contact-item sms-stack d2">📱 电话：17621058773</div>
+          <button type="button" class="contact-item copy-phone sms-stack d2" data-phone="17621058773" aria-label="电话：17621058773，点一下复制手机号">📱 电话：17621058773 <span class="copy-hint">点一下复制</span></button>
           <div class="contact-item sms-stack d3 wechat" id="wechat-btn" role="button" tabindex="0" aria-label="微信：17621058773，悬停或点击显示二维码">💬 微信：17621058773
             <div class="qr-pop" role="tooltip">
               <img src="wechat-qr.jpeg" alt="微信二维码">
@@ -678,6 +738,47 @@
       });
       btn.addEventListener('keydown', function(e){
         if(e.key === 'Escape') btn.classList.remove('open');
+      });
+    })();
+  </script>
+
+  <div class="copy-toast" id="copy-toast" role="status" aria-live="polite">手机号已复制</div>
+
+  <script>
+    // 电话：点一下复制手机号，弹出“已复制”提示
+    (function(){
+      var btn = document.querySelector('.copy-phone');
+      var toast = document.getElementById('copy-toast');
+      if(!btn || !toast) return;
+      var timer = null;
+      function showToast(msg){
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(timer);
+        timer = setTimeout(function(){ toast.classList.remove('show'); }, 1800);
+      }
+      function fallbackCopy(text){
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '0';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try{ ok = document.execCommand('copy'); }catch(e){ ok = false; }
+        document.body.removeChild(ta);
+        return ok;
+      }
+      btn.addEventListener('click', function(){
+        var phone = btn.getAttribute('data-phone') || '17621058773';
+        function done(ok){ showToast(ok ? '手机号已复制' : '复制失败，请长按号码复制'); }
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(phone).then(function(){ done(true); }, function(){ done(fallbackCopy(phone)); });
+        } else {
+          done(fallbackCopy(phone));
+        }
       });
     })();
   </script>
