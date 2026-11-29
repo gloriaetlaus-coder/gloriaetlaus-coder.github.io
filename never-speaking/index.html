@@ -327,6 +327,16 @@ button{-webkit-tap-highlight-color:transparent;}
 .month-check{font-size:13px;color:var(--accent);}
 .date-chip.is-empty{color:var(--muted);font-weight:400;}
 
+/* ---- 日期轨滑动手势：年份/月份徽章淡出收起 / 淡入出现 ---- */
+.month-pin.month-badge{
+  max-width:220px;overflow:hidden;
+  transition:opacity .28s ease,max-width .28s ease,padding-left .28s ease,padding-right .28s ease,margin-right .28s ease,border-width .28s ease;
+}
+.date-rail.badges-collapsed .month-pin.month-badge{
+  opacity:0;max-width:0;padding-left:0;padding-right:0;margin-right:-8px;
+  border-left-width:0;border-right-width:0;pointer-events:none;
+}
+
 /* ---- 语言切换收紧：短标签 CN+EN / EN / CN ---- */
 .mode-switch{padding:2px;gap:2px;}
 .mode-switch button{padding:5px 9px;font-size:12.5px;min-height:32px;letter-spacing:0;}
@@ -1610,6 +1620,28 @@ dateRail.addEventListener('wheel', function(e){
   e.preventDefault();
   stepDay(e.deltaY > 0 ? 1 : -1);
 }, {passive:false});
+
+/* 触摸滑动手势（仅触摸，不影响鼠标滚轮与点击）：在日期轨上从右往左滑收起年份/月份徽章，
+   从左往右滑重新显示；只控制徽章显隐，不改动当前选中的日期与月份；菜单打开时不收起。 */
+var railTouch = null;
+dateRail.addEventListener('touchstart', function(e){
+  if(e.touches.length !== 1){ railTouch = null; return; }
+  railTouch = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+}, {passive:true});
+dateRail.addEventListener('touchmove', function(e){
+  if(!railTouch || e.touches.length !== 1) return;
+  var dx = e.touches[0].clientX - railTouch.x;
+  var dy = e.touches[0].clientY - railTouch.y;
+  if(Math.abs(dx) < 24 || Math.abs(dx) <= Math.abs(dy)) return;
+  if(dx < 0){
+    if(monthMenu.style.display === 'block') return;
+    dateRail.classList.add('badges-collapsed');
+  } else {
+    dateRail.classList.remove('badges-collapsed');
+  }
+}, {passive:true});
+dateRail.addEventListener('touchend', function(){ railTouch = null; }, {passive:true});
+dateRail.addEventListener('touchcancel', function(){ railTouch = null; }, {passive:true});
 
 function stepDay(dir){
   var ym = parseMonthKey(selectedMonth);
