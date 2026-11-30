@@ -57,6 +57,11 @@
   .chip{ background:var(--panel2); border:1px solid var(--line); border-radius:999px; padding:4px 11px; font-size:13.5px; }
   .chip.hl{ background:var(--hl); border-color:var(--hl); color:#1d2620; font-weight:700; }
   .card p.desc{ margin:0; }
+  .steps{ margin:0; border-top:1px dashed var(--line); padding-top:12px; }
+  .steps h4{ margin:0 0 8px; font-size:15px; }
+  .steps ol{ margin:0; padding-left:20px; display:flex; flex-direction:column; gap:6px; }
+  .steps li{ font-size:14.5px; line-height:1.6; }
+  .steps li b{ font-weight:700; }
   .badge-upload{ margin:0; border-top:1px dashed var(--line); padding-top:12px; display:flex; flex-direction:row; flex-wrap:wrap; align-items:center; gap:10px; }
   .upload-btn{ display:inline-flex; align-items:center; padding:8px 12px; border:1px solid var(--line); border-radius:10px; background:var(--panel2); cursor:pointer; font-size:14.5px; font-weight:700; color:var(--ink); flex:none; }
   .upload-btn input{ display:none; }
@@ -107,6 +112,16 @@
     <div class="card-body">
       <div class="meta"><span class="chip">Google Skills</span><span class="chip hl">免费</span><span class="chip">45分钟</span><span class="chip">完成徽章</span></div>
       <p class="desc">讲生成式 AI 是什么、能干什么，入门级，不用写代码，学完就拿徽章，建议第一个先拿这个。</p>
+      <div class="steps">
+        <h4>怎么学，一步一步来</h4>
+        <ol>
+          <li>点上面链接，用 Google 账号登录，没有就先注册一个。</li>
+          <li>免费，不用买点数，看到付费升级直接跳过。</li>
+          <li>按顺序看 9 个视频，做 4 个小测验，读 1 篇阅读，别跳。</li>
+          <li>最后点 Completion 这个活动，徽章就发到个人主页，截图保存。</li>
+          <li>注意，这是完成徽章，不是国家证书，领英写“完成徽章”就行。</li>
+        </ol>
+      </div>
       <div class="badge-upload">
         <div class="badge-grid" data-preview="1"></div>
         <label class="upload-btn">📷 上传图片<input type="file" accept="image/*" multiple data-upload="1"></label>
@@ -129,6 +144,16 @@
     <div class="card-body">
       <div class="meta"><span class="chip">IBM SkillsBuild</span><span class="chip hl">免费</span><span class="chip">约10小时（6门课）</span><span class="chip">IBM 电子证书</span></div>
       <p class="desc">注册免费，真正从头到尾免费的大牌证书，能写进简历和领英。</p>
+      <div class="steps">
+        <h4>怎么学，一步一步来</h4>
+        <ol>
+          <li>点上面链接，在页面搜索框搜 <b>Artificial Intelligence Fundamentals</b>，点进这个学习计划，别点成边上只有 3 小时的 Generative AI Fundamentals。</li>
+          <li>用 Google 账号登录最快，或邮箱注册 IBMid，注册时选 Adult learning（成人学习），邮箱会收到 7 位验证码，30 分钟内填回去。</li>
+          <li>按顺序学 6 门：1. AI 入门，2. 自然语言处理和计算机视觉，3. 机器学习和深度学习，4. 用 IBM Watson Studio 跑 AI 模型，5. AI 伦理，6. 你在 AI 行业的未来，每门学完做小测验，6 门都做完才发徽章。</li>
+          <li>去 Credly 注册账号，邮箱必须和 IBM SkillsBuild 用同一个，点接受，徽章就到名下了，再分享到领英。</li>
+          <li>页面是英文的，找不到中文切换就用浏览器自带翻译。</li>
+        </ol>
+      </div>
       <div class="badge-upload">
         <div class="badge-grid" data-preview="2"></div>
         <label class="upload-btn">📷 上传图片<input type="file" accept="image/*" multiple data-upload="2"></label>
@@ -151,6 +176,16 @@
     <div class="card-body">
       <div class="meta"><span class="chip">赫尔辛基大学·MinnaLearn</span><span class="chip hl">免费</span><span class="chip">自定进度</span><span class="chip">免费证书</span></div>
       <p class="desc">不用数学、不用编程，讲 AI 基本概念和它对工作生活的影响，第一部分学完就能拿免费证书。</p>
+      <div class="steps">
+        <h4>怎么学，一步一步来</h4>
+        <ol>
+          <li>点上面链接，选 English，点 Sign up 用邮箱注册登录，才能记进度。</li>
+          <li>一定选 Introduction to AI（第一部分），别点 Building AI，第二部分的证书要 50 欧元。</li>
+          <li>从第 1 章做到第 6 章，练习题做够 90% 以上，答对一半以上才算过。</li>
+          <li>第 4、15、23、24、25 题要别人打分，你也要给至少 3 个别人的答案打分，不做这步拿不到证书，做完要等别人评完。</li>
+          <li>通过后在个人主页下载免费数字证书，大学学分那步中国人基本办不了，直接跳过。</li>
+        </ol>
+      </div>
       <div class="badge-upload">
         <div class="badge-grid" data-preview="3"></div>
         <label class="upload-btn">📷 上传图片<input type="file" accept="image/*" multiple data-upload="3"></label>
@@ -173,6 +208,15 @@
     <div class="card-body">
       <div class="meta"><span class="chip">Kaggle</span><span class="chip hl">免费</span><span class="chip">约3小时一门</span><span class="chip">课程证书</span></div>
       <p class="desc">先刷 Intro to Machine Learning 和 Intro to SQL，正好接她正在学的 SQL。</p>
+      <div class="steps">
+        <h4>怎么学，一步一步来</h4>
+        <ol>
+          <li>点上面链接，用 Google 账号登录。</li>
+          <li>先学 Intro to SQL，6 节课按顺序做，每节看讲解再在浏览器里写一句 SQL，学完拿第一张证书。</li>
+          <li>机器学习那门要用 Python 写代码，没学过 Python 别硬上，先学 Kaggle 的 Intro to Programming 和 Python，再回头学 Intro to Machine Learning，7 节课做到最后参加小比赛交上去就完成。</li>
+          <li>每门做完在个人主页找证书分享到领英，全程免费，不用装软件。</li>
+        </ol>
+      </div>
       <div class="badge-upload">
         <div class="badge-grid" data-preview="4"></div>
         <label class="upload-btn">📷 上传图片<input type="file" accept="image/*" multiple data-upload="4"></label>
@@ -195,6 +239,16 @@
     <div class="card-body">
       <div class="meta"><span class="chip">Google</span><span class="chip hl">免费</span><span class="chip">约15小时</span><span class="chip">完成记录</span></div>
       <p class="desc">谷歌工程师写的免费课，带动手练习，要会一点 Python。</p>
+      <div class="steps">
+        <h4>怎么学，一步一步来</h4>
+        <ol>
+          <li>点上面链接，建议用 Google 账号登录保存进度。</li>
+          <li>先做预习：Introduction to Machine Learning 入门课，再做 NumPy 和 pandas 的超短练习，不做后面看不懂。</li>
+          <li>按 4 大块顺序学，先线性回归、逻辑回归和分类，再学怎么处理数据，再学神经网络和大语言模型入门，最后学真实世界那几节。</li>
+          <li>每节后面的小测验都做，编程练习直接在浏览器里跑，不用装东西。</li>
+          <li>注意，这门没有证书，只有完成记录，学完在清单里改成“已拿到”就行，别写成证书。</li>
+        </ol>
+      </div>
       <div class="badge-upload">
         <div class="badge-grid" data-preview="5"></div>
         <label class="upload-btn">📷 上传图片<input type="file" accept="image/*" multiple data-upload="5"></label>
@@ -224,6 +278,17 @@
     <div class="card-body">
       <div class="meta"><span class="chip">中国计算机技术职业资格网</span><span class="chip">¥130（报名10元+两科各60元）</span><span class="chip">下一场约2027年5月，3-4月报名</span><span class="chip">国家职称证书（初级）</span></div>
       <p class="desc">国内最便宜的正规证，上海有考点，内容正好接她学的 HTML/CSS/JS 和 SQL，报名时间是按往年推算的，报名前先看上海当年的通知。</p>
+      <div class="steps">
+        <h4>怎么学，一步一步来</h4>
+        <ol>
+          <li>先去官网看首页有没有 2027 年上海报名通知，没有就别报，报名时间一过就报不上，2027 年 5 月有没有程序员这科现在还不能确定，等官方通知。</li>
+          <li>先在手机上下好“国家网络身份认证”App，用身份证和人脸做实名认证。</li>
+          <li>在官网点“报名入口”，选上海考区，级别选“初级”、资格选“程序员”。</li>
+          <li>填姓名、身份证号，上传白底证件照，照片要先用官网照片工具处理过。</li>
+          <li>审核通过后网上交钱，报名费 10 元加两科 120 元一共 130 元，交完才算报上名，交完不退。</li>
+          <li>考前一周左右去官网打印准考证，带身份证按上面的时间去机考，考 2 科：《基础知识》和《应用技术》，连着考 240 分钟。</li>
+        </ol>
+      </div>
       <div class="badge-upload">
         <div class="badge-grid" data-preview="6"></div>
         <label class="upload-btn">📷 上传图片<input type="file" accept="image/*" multiple data-upload="6"></label>
@@ -254,6 +319,16 @@
     <div class="card-body">
       <div class="meta"><span class="chip">Microsoft</span><span class="chip">考试费 $99（学习路径免费）</span><span class="chip">自定进度备考</span><span class="chip">微软认证</span></div>
       <p class="desc">原来的 AI-900 已在2026年6月30日退役，现在考的是 AI-901，对投 AI 售前、客户成功有用，先放放，免费的刷完再看。</p>
+      <div class="steps">
+        <h4>怎么学，一步一步来</h4>
+        <ol>
+          <li>点上面链接，先从免费学习路径第一条概念路径的第一个模块“AI 概念入门”开始，7 个模块按顺序学完。</li>
+          <li>再学第二条动手路径，动手练习要自己的 Azure 账号，没有先注册 Azure 免费试用账号。</li>
+          <li>注意，这门考试 55% 到 60% 是动手题，官网说要会 Python 代码语法，零代码直接考会吃力，适合放在免费那几门之后再考虑。</li>
+          <li>准备好了回到证书页点 Schedule exam，用个人微软账号登录，别用公司或学校账号。</li>
+          <li>在 Pearson VUE 选考点考或在家在线考，选日期时间，在家考先在那台电脑上跑一遍系统测试，交钱前看清当地价格，考完当场知道过没过，过了证书发到微软账号里。</li>
+        </ol>
+      </div>
       <div class="badge-upload">
         <div class="badge-grid" data-preview="7"></div>
         <label class="upload-btn">📷 上传图片<input type="file" accept="image/*" multiple data-upload="7"></label>
@@ -277,6 +352,16 @@
     <div class="card-body">
       <div class="meta"><span class="chip">Amazon AWS</span><span class="chip">考试费 $100（备考课免费）</span><span class="chip">考试90分钟65道题</span><span class="chip">AWS 认证</span></div>
       <p class="desc">备考课免费，对投 AI 售前、客户成功有用，先放放。</p>
+      <div class="steps">
+        <h4>怎么学，一步一步来</h4>
+        <ol>
+          <li>点 <a href="https://skillbuilder.aws/" target="_blank" rel="noopener">skillbuilder.aws</a>，用邮箱注册免费账号登录。</li>
+          <li>搜 AWS Certified AI Practitioner，点进免费的 Exam Prep Standard Course（标准备考课），约 8 小时按顺序学完，重点花在 Bedrock 和生成式 AI 这两块，别点成每月 29 美元的 Enhanced 付费版。</li>
+          <li>再做那套 20 道题的官方免费模拟题，做错的题回去把对应那节再看一遍。</li>
+          <li>准备好了点上面证书页，点 Schedule your exam，会跳到 Pearson VUE。</li>
+          <li>在 Pearson VUE 选考点考或在家在线考，选日期时间，在家考先跑一遍系统测试，交 100 美元考试费，考 65 道题、90 分钟，700 分（满分 1000）才算过，考完就知道结果。</li>
+        </ol>
+      </div>
       <div class="badge-upload">
         <div class="badge-grid" data-preview="8"></div>
         <label class="upload-btn">📷 上传图片<input type="file" accept="image/*" multiple data-upload="8"></label>
