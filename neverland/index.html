@@ -88,7 +88,7 @@ body.work-open .career-overlay{display:flex;animation:overlay-in .2s ease both}
 .modal-sec.lesson{--sec-accent:var(--lavender)}
 .modal-sec.loading{--sec-accent:var(--pink-deep)}
 .modal-sec.work{--sec-accent:var(--tint-career)}
-.modal-sec-title{font:800 20px var(--font-cute);color:var(--sec-accent);text-align:left;margin:0 2px 12px}
+.modal-sec-title{font:800 20px var(--font-cute);color:var(--sec-accent);text-align:center;margin:0 2px 12px}
 .modal-sec .ccard .nm{color:var(--sec-accent)}
 .modal-sec .ccard .ds{color:var(--ink-soft)}
 .ccard{border-radius:26px 34px 26px 34px / 34px 26px 34px 26px;padding:14px 12px;text-align:center;text-decoration:none;display:block;background:rgba(255,246,216,.55);border:1.5px solid rgba(255,255,255,.72);transform:rotate(-1deg);color:var(--ink);transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
@@ -141,6 +141,14 @@ main{margin-bottom:0;flex:1;min-height:0}
 .ccard{padding:16px 12px;border-radius:32px 42px 32px 42px / 42px 32px 42px 32px}
 .ccard .nm{font-size:17px}
 .ccard .ds{font-size:11px;margin-top:4px}
+.land{flex-direction:row;gap:24px;align-items:flex-start}
+.land>.sec{margin-top:24px}
+.land .sec .frame{height:auto}
+.grid{grid-template-columns:repeat(2,1fr)}
+.daily-line{gap:8px 18px;padding:10px 4px 12px}
+.daily-label{font-size:15px}
+.daily-item img{height:22px}
+.daily-item span{font-size:13px}
 }
 @media(min-width:769px) and (max-width:1150px){
 .bedcard{width:130px}
@@ -159,12 +167,17 @@ main{margin-bottom:0;flex:1;min-height:0}
 .bedcard{width:84px}.bedcard img{width:70px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.daily-line{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:2px 2px 0;padding:8px 4px 10px;border-bottom:2px solid rgba(107,165,223,.45)}
+.daily-label{font:800 13px var(--font-cute);color:var(--ink);white-space:nowrap}
+.daily-item{display:inline-flex;align-items:center;gap:5px;text-decoration:none}
+.daily-item img{height:18px;width:auto}
+.daily-item span{font:700 12px var(--font-body);color:var(--ink)}
 </style>
 </head>
 <body class="rail-hidden">
 <nav class="rail" id="rail" aria-label="Neverland 导航"><div class="rail-head"><button class="rail-fold" type="button" aria-label="折叠导航栏">&#171;</button></div><a class="rail-title" href="#home"><span class="rico">&#10024;</span>Neverland</a><a class="rail-item" href="https://gloriaetlaus-coder.github.io/good-day-mvp/" data-url="https://gloriaetlaus-coder.github.io/good-day-mvp/"><span class="rico">&#127780;</span>Good Day</a><a class="rail-item" href="https://gloriaetlaus-coder.github.io/growth/" data-url="https://gloriaetlaus-coder.github.io/growth/"><span class="rico">&#127793;</span>Growth</a><a class="rail-item" href="https://gloriaetlaus-coder.github.io/news/" data-url="https://gloriaetlaus-coder.github.io/news/"><span class="rico">&#128240;</span>News</a><a class="rail-item" href="https://gloriaetlaus-coder.github.io/never-speaking/" data-url="https://gloriaetlaus-coder.github.io/never-speaking/"><span class="rico">&#128172;</span>English</a><a class="rail-item" href="https://gloriaetlaus-coder.github.io/jobkit/job_board.html" data-url="https://gloriaetlaus-coder.github.io/jobkit/job_board.html"><span class="rico">&#128203;</span>Jobkit</a><a class="rail-item" href="https://gloriaetlaus-coder.github.io/career/" data-url="https://gloriaetlaus-coder.github.io/career/"><span class="rico">&#128188;</span>Resume</a></nav>
 <button class="rail-open" type="button" aria-label="回到首页 / 展开导航栏">&#129767;</button>
-<div class="stage" id="stage"><div id="home"><div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div><div class="blob blob-4"></div><div class="wrap"><header><div class="headline"><span class="pin pin-1">&#10022;</span><span class="pin pin-2">&#10023;</span><h1 aria-label="Neverland"><span>N</span><span>e</span><span>v</span><span>e</span><span>r</span><span>l</span><span>a</span><span>n</span><span>d</span></h1><div class="tagline" aria-hidden="true"><img src="assets/toy_1.png" alt=""><img src="assets/toy_2.png" alt=""><img src="assets/toy_3.png" alt=""><img src="assets/toy_4.png" alt=""></div></div></header><main><div class="land">
+<div class="stage" id="stage"><div id="home"><div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div><div class="blob blob-4"></div><div class="wrap"><header><div class="headline"><span class="pin pin-1">&#10022;</span><span class="pin pin-2">&#10023;</span><h1 aria-label="Neverland"><span>N</span><span>e</span><span>v</span><span>e</span><span>r</span><span>l</span><span>a</span><span>n</span><span>d</span></h1></div></header><div class="daily-line"><span class="daily-label">最近每天在学的内容：</span><a class="daily-item web-card" href="https://gloriaetlaus-coder.github.io/never-speaking/"><img src="assets/toy_1.png" alt=""><span>English</span></a><a class="daily-item web-card" href="https://gloriaetlaus-coder.github.io/code/"><img src="assets/toy_2.png" alt=""><span>Code</span></a><a class="daily-item web-card" href="https://gloriaetlaus-coder.github.io/sql/"><img src="assets/toy_3.png" alt=""><span>SQL</span></a><a class="daily-item web-card" href="https://gloriaetlaus-coder.github.io/chip/"><img src="assets/toy_4.png" alt=""><span>半导体</span></a></div><main><div class="land">
 <section class="sec learn"><img class="dec" src="assets/dec_hammock.png" alt=""><div class="frame glass"><div class="head"><span class="en">Learn</span><span class="cn">学习 · keep growing 📚</span></div><div class="grid">
 <a class="chip glass web-card" href="https://gloriaetlaus-coder.github.io/exam/"><span class="ic">📝</span><span><span class="nm">Exam</span><span class="ds" style="display:block">考试清单 · 免费先拿</span></span></a>
 <a class="chip glass web-card" href="https://gloriaetlaus-coder.github.io/never-speaking/"><span class="ic">💬</span><span><span class="nm">English</span><span class="ds" style="display:block">每日英语 · 开口说</span></span></a>
@@ -173,7 +186,6 @@ main{margin-bottom:0;flex:1;min-height:0}
 <a class="chip glass web-card" href="https://gloriaetlaus-coder.github.io/calendar/"><span class="ic">📅</span><span><span class="nm">Calendar</span><span class="ds" style="display:block">聊天月历 · 年度回望</span></span></a>
 <a class="chip glass web-card" href="https://gloriaetlaus-coder.github.io/growth/"><span class="ic">🌱</span><span><span class="nm">Growth</span><span class="ds" style="display:block">生长轨迹 · 慢慢长</span></span></a>
 <a class="chip glass web-card" href="https://gloriaetlaus-coder.github.io/good-day-mvp/"><span class="ic">🪔</span><span><span class="nm">Good Day</span><span class="ds" style="display:block">小工具 · 今天也要开心</span></span></a>
-<a class="chip glass web-card" href="https://gloriaetlaus-coder.github.io/health/"><span class="ic">💊</span><span><span class="nm">Health</span><span class="ds" style="display:block">健康打卡 · 按周打卡</span></span></a>
 </div></div></section>
 <div class="career-zone">
 <button class="bedcard" type="button" id="bedBtn" aria-label="打开猫窝"><img src="assets/dec_bed.png" alt=""></button>
