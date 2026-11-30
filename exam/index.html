@@ -19,9 +19,9 @@
     font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Hiragino Sans GB",sans-serif;
     line-height:1.65; font-size:16px;
   }
-  .wrap{ max-width:780px; margin:0 auto; padding:20px 16px 64px; }
-  @media (min-width:900px){
-    .wrap{ max-width:1160px; padding:28px 32px 80px; }
+  .wrap{ max-width:1160px; margin:0 auto; padding:28px 32px 80px; }
+  @media (max-width:768px){
+    .wrap{ max-width:780px; padding:20px 16px 64px; }
   }
   .page-head{ display:flex; flex-wrap:wrap; align-items:center; column-gap:12px; row-gap:4px; }
   h1{ font-size:28px; line-height:1.25; margin:6px 0 8px; }
@@ -34,27 +34,23 @@
   .next{ margin:0; font-size:15px; }
   .next b{ background:var(--hl); color:#1d2620; border-radius:6px; padding:1px 6px; }
   .tier{ margin-top:32px; }
-  .tier-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px; }
+  .tier-head{ display:flex; align-items:center; gap:10px; margin-bottom:14px; }
   .tier-head h2{ font-size:20px; margin:0; display:flex; flex-wrap:wrap; align-items:center; column-gap:10px; row-gap:2px; }
   .tier-note{ color:var(--muted); font-size:14.5px; font-weight:600; display:inline-flex; align-items:center; }
-  .collapse-btn{ font-size:14px; font-weight:700; color:var(--muted); background:var(--panel); border:1px solid var(--line); border-radius:999px; cursor:pointer; padding:6px 12px; flex:none; font-family:inherit; }
-  .tier.collapsed .tier-body{ display:none; }
-  .tier-body{ display:flex; flex-direction:column; gap:0; }
-  .tier-skip, .tier-no{ display:contents; }
-  @media (min-width:900px){
-    .tier-body{ display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:start; }
-    .tier.collapsed .tier-body{ display:none; }
-    .card{ margin:0; }
-  }
+  .tier-body{ display:flex; flex-direction:column; gap:14px; }
+  .tier-skip{ display:contents; }
   .card-head{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0; }
-  .card-head h3{ font-size:17px; margin:0; line-height:1.4; }
+  .card-head h3{ font-size:17px; margin:0; line-height:1.4; flex:1 1 auto; }
   .status-select{ font-size:15px; font-weight:700; padding:6px 8px; border-radius:10px; border:1px solid var(--line); background:var(--panel2); color:var(--ink); cursor:pointer; font-family:inherit; flex:none; }
   .status-select.st-doing{ background:var(--warn-bg); border-color:var(--hl); color:var(--warn); }
   .status-select.st-done{ background:var(--good-bg); border-color:var(--good); color:var(--good); }
-  .full-url{ color:#177245; font-weight:600; text-decoration:none; overflow-wrap:anywhere; word-break:break-all; font-size:14.5px; flex:1 1 240px; }
+  .card-badge{ flex:none; background:var(--panel2); border:1px solid var(--line); border-radius:999px; padding:4px 11px; font-size:13.5px; font-weight:700; color:var(--ink); white-space:nowrap; }
+  .card-collapse{ flex:none; font-size:14px; font-weight:700; color:var(--muted); background:var(--panel); border:1px solid var(--line); border-radius:999px; cursor:pointer; padding:6px 12px; font-family:inherit; }
+  .card.collapsed .card-body{ display:none; }
+  .card-body{ display:flex; flex-direction:column; gap:12px; margin:0; }
+  .url-row{ margin:0; }
+  .full-url{ display:block; color:#177245; font-weight:600; text-decoration:none; font-size:14.5px; white-space:nowrap; overflow-x:auto; }
   .full-url:hover{ text-decoration:underline; }
-  .card-badge{ flex:none; margin-left:auto; background:var(--panel2); border:1px solid var(--line); border-radius:999px; padding:4px 11px; font-size:13.5px; font-weight:700; color:var(--ink); white-space:nowrap; }
-  .nolink{ color:var(--muted); font-size:14.5px; font-weight:600; }
   .meta{ display:flex; flex-wrap:wrap; gap:6px; margin:0; }
   .chip{ background:var(--panel2); border:1px solid var(--line); border-radius:999px; padding:4px 11px; font-size:13.5px; }
   .chip.hl{ background:var(--hl); border-color:var(--hl); color:#1d2620; font-weight:700; }
@@ -64,7 +60,7 @@
   .upload-btn input{ display:none; }
   .badge-grid{ display:flex; flex-wrap:wrap; gap:10px; }
   .badge-thumb{ position:relative; flex:none; }
-  .badge-thumb img{ width:120px; height:120px; object-fit:cover; border-radius:10px; border:1px solid var(--line); display:block; cursor:zoom-in; }
+  .badge-thumb img{ width:180px; height:auto; max-height:200px; object-fit:contain; background:#fff; border-radius:10px; border:1px solid var(--line); display:block; cursor:zoom-in; }
   .badge-thumb .remove-img{ position:absolute; top:4px; right:4px; width:24px; height:24px; border-radius:50%; border:1px solid var(--line); background:#fff; color:var(--muted); cursor:pointer; font-size:14px; line-height:1; padding:0; }
   .lightbox{ position:fixed; inset:0; background:rgba(0,0,0,.85); display:flex; align-items:center; justify-content:center; z-index:99; padding:20px; }
   .lightbox[hidden]{ display:none; }
@@ -92,7 +88,6 @@
   <section class="tier" data-tier="free">
     <div class="tier-head">
       <h2>免费拿证 <span class="tier-note">1–5，免费，先刷完这几个。</span></h2>
-      <button class="collapse-btn" type="button" data-collapse="free" aria-label="折叠免费拿证">收起 ▾</button>
     </div>
     <div class="tier-body">
   <article class="card" data-id="1">
@@ -103,14 +98,17 @@
         <option value="已拿到">✅ 已拿到</option>
       </select>
       <h3>1. Google 生成式 AI 入门</h3>
-      <a class="full-url" href="https://www.skills.google/paths/118/course_templates/536" target="_blank" rel="noopener">https://www.skills.google/paths/118/course_templates/536</a>
       <span class="card-badge">🏅 徽章</span>
+      <button class="card-collapse" type="button" data-card-collapse="1" aria-label="折叠 1. Google 生成式 AI 入门">收起 ▾</button>
     </div>
-    <div class="meta"><span class="chip">Google Skills</span><span class="chip hl">免费</span><span class="chip">45分钟</span><span class="chip">完成徽章</span></div>
-    <p class="desc">讲生成式 AI 是什么、能干什么，入门级，不用写代码，学完就拿徽章，建议第一个先拿这个。</p>
-    <div class="badge-upload">
-      <label class="upload-btn">📷 上传图片<input type="file" accept="image/*" multiple data-upload="1"></label>
-      <div class="badge-grid" data-preview="1"></div>
+    <div class="card-body">
+      <p class="url-row"><a class="full-url" href="https://www.skills.google/paths/118/course_templates/536" target="_blank" rel="noopener">https://www.skills.google/paths/118/course_templates/536</a></p>
+      <div class="meta"><span class="chip">Google Skills</span><span class="chip hl">免费</span><span class="chip">45分钟</span><span class="chip">完成徽章</span></div>
+      <p class="desc">讲生成式 AI 是什么、能干什么，入门级，不用写代码，学完就拿徽章，建议第一个先拿这个。</p>
+      <div class="badge-upload">
+        <label class="upload-btn">📷 上传图片<input type="file" accept="image/*" multiple data-upload="1"></label>
+        <div class="badge-grid" data-preview="1"></div>
+      </div>
     </div>
   </article>
 
@@ -122,14 +120,17 @@
         <option value="已拿到">✅ 已拿到</option>
       </select>
       <h3>2. IBM 人工智能基础</h3>
-      <a class="full-url" href="https://skillsbuild.org/adult-learners/explore-learning/artificial-intelligence" target="_blank" rel="noopener">https://skillsbuild.org/adult-learners/explore-learning/artificial-intelligence</a>
       <span class="card-badge">📜 证书</span>
+      <button class="card-collapse" type="button" data-card-collapse="2" aria-label="折叠 2. IBM 人工智能基础">收起 ▾</button>
     </div>
-    <div class="meta"><span class="chip">IBM SkillsBuild</span><span class="chip hl">免费</span><span class="chip">约10小时（6门课）</span><span class="chip">IBM 电子证书</span></div>
-    <p class="desc">注册免费，真正从头到尾免费的大牌证书，能写进简历和领英。</p>
-    <div class="badge-upload">
-      <label class="upload-btn">📷 上传图片<input type="file" accept="image/*" multiple data-upload="2"></label>
-      <div class="badge-grid" data-preview="2"></div>
+    <div class="card-body">
+      <p class="url-row"><a class="full-url" href="https://skillsbuild.org/adult-learners/explore-learning/artificial-intelligence" target="_blank" rel="noopener">https://skillsbuild.org/adult-learners/explore-learning/artificial-intelligence</a></p>
+      <div class="meta"><span class="chip">IBM SkillsBuild</span><span class="chip hl">免费</span><span class="chip">约10小时（6门课）</span><span class="chip">IBM 电子证书</span></div>
+      <p class="desc">注册免费，真正从头到尾免费的大牌证书，能写进简历和领英。</p>
+      <div class="badge-upload">
+        <label class="upload-btn">📷 上传图片<input type="file" accept="image/*" multiple data-upload="2"></label>
+        <div class="badge-grid" data-preview="2"></div>
+      </div>
     </div>
   </article>
 
@@ -141,14 +142,17 @@
         <option value="已拿到">✅ 已拿到</option>
       </select>
       <h3>3. Elements of AI</h3>
-      <a class="full-url" href="https://www.elementsofai.com/" target="_blank" rel="noopener">https://www.elementsofai.com/</a>
       <span class="card-badge">📜 证书</span>
+      <button class="card-collapse" type="button" data-card-collapse="3" aria-label="折叠 3. Elements of AI">收起 ▾</button>
     </div>
-    <div class="meta"><span class="chip">赫尔辛基大学·MinnaLearn</span><span class="chip hl">免费</span><span class="chip">自定进度</span><span class="chip">免费证书</span></div>
-    <p class="desc">不用数学、不用编程，讲 AI 基本概念和它对工作生活的影响，第一部分学完就能拿免费证书。</p>
-    <div class="badge-upload">
-      <label class="upload-btn">📷 上传图片<input type="file" accept="image/*" multiple data-upload="3"></label>
-      <div class="badge-grid" data-preview="3"></div>
+    <div class="card-body">
+      <p class="url-row"><a class="full-url" href="https://www.elementsofai.com/" target="_blank" rel="noopener">https://www.elementsofai.com/</a></p>
+      <div class="meta"><span class="chip">赫尔辛基大学·MinnaLearn</span><span class="chip hl">免费</span><span class="chip">自定进度</span><span class="chip">免费证书</span></div>
+      <p class="desc">不用数学、不用编程，讲 AI 基本概念和它对工作生活的影响，第一部分学完就能拿免费证书。</p>
+      <div class="badge-upload">
+        <label class="upload-btn">📷 上传图片<input type="file" accept="image/*" multiple data-upload="3"></label>
+        <div class="badge-grid" data-preview="3"></div>
+      </div>
     </div>
   </article>
 
@@ -160,14 +164,17 @@
         <option value="已拿到">✅ 已拿到</option>
       </select>
       <h3>4. Kaggle Learn 小课</h3>
-      <a class="full-url" href="https://www.kaggle.com/learn" target="_blank" rel="noopener">https://www.kaggle.com/learn</a>
       <span class="card-badge">📜 证书</span>
+      <button class="card-collapse" type="button" data-card-collapse="4" aria-label="折叠 4. Kaggle Learn 小课">收起 ▾</button>
     </div>
-    <div class="meta"><span class="chip">Kaggle</span><span class="chip hl">免费</span><span class="chip">约3小时一门</span><span class="chip">课程证书</span></div>
-    <p class="desc">先刷 Intro to Machine Learning 和 Intro to SQL，正好接她正在学的 SQL。</p>
-    <div class="badge-upload">
-      <label class="upload-btn">📷 上传图片<input type="file" accept="image/*" multiple data-upload="4"></label>
-      <div class="badge-grid" data-preview="4"></div>
+    <div class="card-body">
+      <p class="url-row"><a class="full-url" href="https://www.kaggle.com/learn" target="_blank" rel="noopener">https://www.kaggle.com/learn</a></p>
+      <div class="meta"><span class="chip">Kaggle</span><span class="chip hl">免费</span><span class="chip">约3小时一门</span><span class="chip">课程证书</span></div>
+      <p class="desc">先刷 Intro to Machine Learning 和 Intro to SQL，正好接她正在学的 SQL。</p>
+      <div class="badge-upload">
+        <label class="upload-btn">📷 上传图片<input type="file" accept="image/*" multiple data-upload="4"></label>
+        <div class="badge-grid" data-preview="4"></div>
+      </div>
     </div>
   </article>
 
@@ -179,14 +186,17 @@
         <option value="已拿到">✅ 已拿到</option>
       </select>
       <h3>5. Google 机器学习速成课</h3>
-      <a class="full-url" href="https://developers.google.com/machine-learning/crash-course" target="_blank" rel="noopener">https://developers.google.com/machine-learning/crash-course</a>
       <span class="card-badge">📝 记录</span>
+      <button class="card-collapse" type="button" data-card-collapse="5" aria-label="折叠 5. Google 机器学习速成课">收起 ▾</button>
     </div>
-    <div class="meta"><span class="chip">Google</span><span class="chip hl">免费</span><span class="chip">约15小时</span><span class="chip">完成记录</span></div>
-    <p class="desc">谷歌工程师写的免费课，带动手练习，要会一点 Python。</p>
-    <div class="badge-upload">
-      <label class="upload-btn">📷 上传图片<input type="file" accept="image/*" multiple data-upload="5"></label>
-      <div class="badge-grid" data-preview="5"></div>
+    <div class="card-body">
+      <p class="url-row"><a class="full-url" href="https://developers.google.com/machine-learning/crash-course" target="_blank" rel="noopener">https://developers.google.com/machine-learning/crash-course</a></p>
+      <div class="meta"><span class="chip">Google</span><span class="chip hl">免费</span><span class="chip">约15小时</span><span class="chip">完成记录</span></div>
+      <p class="desc">谷歌工程师写的免费课，带动手练习，要会一点 Python。</p>
+      <div class="badge-upload">
+        <label class="upload-btn">📷 上传图片<input type="file" accept="image/*" multiple data-upload="5"></label>
+        <div class="badge-grid" data-preview="5"></div>
+      </div>
     </div>
   </article>
     </div>
@@ -195,7 +205,6 @@
   <section class="tier" data-tier="cheap">
     <div class="tier-head">
       <h2>便宜正规 <span class="tier-note">6，国内最便宜的正规证。</span></h2>
-      <button class="collapse-btn" type="button" data-collapse="cheap" aria-label="折叠便宜正规">收起 ▾</button>
     </div>
     <div class="tier-body">
   <article class="card" data-id="6">
@@ -206,14 +215,17 @@
         <option value="已拿到">✅ 已拿到</option>
       </select>
       <h3>6. 软考·初级程序员</h3>
-      <a class="full-url" href="https://www.ruankao.org.cn" target="_blank" rel="noopener">https://www.ruankao.org.cn</a>
       <span class="card-badge">📜 证书</span>
+      <button class="card-collapse" type="button" data-card-collapse="6" aria-label="折叠 6. 软考·初级程序员">收起 ▾</button>
     </div>
-    <div class="meta"><span class="chip">中国计算机技术职业资格网</span><span class="chip">¥130（报名10元+两科各60元）</span><span class="chip">下一场约2027年5月，3-4月报名</span><span class="chip">国家职称证书（初级）</span></div>
-    <p class="desc">国内最便宜的正规证，上海有考点，内容正好接她学的 HTML/CSS/JS 和 SQL，报名时间是按往年推算的，报名前先看上海当年的通知。</p>
-    <div class="badge-upload">
-      <label class="upload-btn">📷 上传图片<input type="file" accept="image/*" multiple data-upload="6"></label>
-      <div class="badge-grid" data-preview="6"></div>
+    <div class="card-body">
+      <p class="url-row"><a class="full-url" href="https://www.ruankao.org.cn" target="_blank" rel="noopener">https://www.ruankao.org.cn</a></p>
+      <div class="meta"><span class="chip">中国计算机技术职业资格网</span><span class="chip">¥130（报名10元+两科各60元）</span><span class="chip">下一场约2027年5月，3-4月报名</span><span class="chip">国家职称证书（初级）</span></div>
+      <p class="desc">国内最便宜的正规证，上海有考点，内容正好接她学的 HTML/CSS/JS 和 SQL，报名时间是按往年推算的，报名前先看上海当年的通知。</p>
+      <div class="badge-upload">
+        <label class="upload-btn">📷 上传图片<input type="file" accept="image/*" multiple data-upload="6"></label>
+        <div class="badge-grid" data-preview="6"></div>
+      </div>
     </div>
   </article>
     </div>
@@ -222,7 +234,6 @@
   <section class="tier" data-tier="later">
     <div class="tier-head">
       <h2>以后再说 <span class="tier-note">7–8，对投 AI 售前、客户成功有用，先放放，免费的刷完再看。</span></h2>
-      <button class="collapse-btn" type="button" data-collapse="later" aria-label="折叠以后再说">收起 ▾</button>
     </div>
     <div class="tier-body">
   <div class="tier-skip">
@@ -234,14 +245,17 @@
         <option value="已拿到">✅ 已拿到</option>
       </select>
       <h3>7. 微软 Azure AI Fundamentals（AI-901）</h3>
-      <a class="full-url" href="https://learn.microsoft.com/credentials/certifications/azure-ai-fundamentals/" target="_blank" rel="noopener">https://learn.microsoft.com/credentials/certifications/azure-ai-fundamentals/</a>
       <span class="card-badge">🎖️ 认证</span>
+      <button class="card-collapse" type="button" data-card-collapse="7" aria-label="折叠 7. 微软 Azure AI Fundamentals">收起 ▾</button>
     </div>
-    <div class="meta"><span class="chip">Microsoft</span><span class="chip">考试费 $99（学习路径免费）</span><span class="chip">自定进度备考</span><span class="chip">微软认证</span></div>
-    <p class="desc">原来的 AI-900 已在2026年6月30日退役，现在考的是 AI-901，对投 AI 售前、客户成功有用，先放放，免费的刷完再看。</p>
-    <div class="badge-upload">
-      <label class="upload-btn">📷 上传图片<input type="file" accept="image/*" multiple data-upload="7"></label>
-      <div class="badge-grid" data-preview="7"></div>
+    <div class="card-body">
+      <p class="url-row"><a class="full-url" href="https://learn.microsoft.com/credentials/certifications/azure-ai-fundamentals/" target="_blank" rel="noopener">https://learn.microsoft.com/credentials/certifications/azure-ai-fundamentals/</a></p>
+      <div class="meta"><span class="chip">Microsoft</span><span class="chip">考试费 $99（学习路径免费）</span><span class="chip">自定进度备考</span><span class="chip">微软认证</span></div>
+      <p class="desc">原来的 AI-900 已在2026年6月30日退役，现在考的是 AI-901，对投 AI 售前、客户成功有用，先放放，免费的刷完再看。</p>
+      <div class="badge-upload">
+        <label class="upload-btn">📷 上传图片<input type="file" accept="image/*" multiple data-upload="7"></label>
+        <div class="badge-grid" data-preview="7"></div>
+      </div>
     </div>
   </article>
 
@@ -253,15 +267,18 @@
         <option value="已拿到">✅ 已拿到</option>
       </select>
       <h3>8. AWS 认证 AI 从业者</h3>
-      <a class="full-url" href="https://aws.amazon.com/certification/certified-ai-practitioner/" target="_blank" rel="noopener">https://aws.amazon.com/certification/certified-ai-practitioner/</a>
-      <a class="full-url" href="https://skillbuilder.aws/" target="_blank" rel="noopener">https://skillbuilder.aws/</a>
       <span class="card-badge">🎖️ 认证</span>
+      <button class="card-collapse" type="button" data-card-collapse="8" aria-label="折叠 8. AWS 认证 AI 从业者">收起 ▾</button>
     </div>
-    <div class="meta"><span class="chip">Amazon AWS</span><span class="chip">考试费 $100（备考课免费）</span><span class="chip">考试90分钟65道题</span><span class="chip">AWS 认证</span></div>
-    <p class="desc">备考课免费，对投 AI 售前、客户成功有用，先放放。</p>
-    <div class="badge-upload">
-      <label class="upload-btn">📷 上传图片<input type="file" accept="image/*" multiple data-upload="8"></label>
-      <div class="badge-grid" data-preview="8"></div>
+    <div class="card-body">
+      <p class="url-row"><a class="full-url" href="https://aws.amazon.com/certification/certified-ai-practitioner/" target="_blank" rel="noopener">https://aws.amazon.com/certification/certified-ai-practitioner/</a></p>
+      <p class="url-row"><a class="full-url" href="https://skillbuilder.aws/" target="_blank" rel="noopener">https://skillbuilder.aws/</a></p>
+      <div class="meta"><span class="chip">Amazon AWS</span><span class="chip">考试费 $100（备考课免费）</span><span class="chip">考试90分钟65道题</span><span class="chip">AWS 认证</span></div>
+      <p class="desc">备考课免费，对投 AI 售前、客户成功有用，先放放。</p>
+      <div class="badge-upload">
+        <label class="upload-btn">📷 上传图片<input type="file" accept="image/*" multiple data-upload="8"></label>
+        <div class="badge-grid" data-preview="8"></div>
+      </div>
     </div>
   </article>
   </div>
@@ -280,7 +297,7 @@
 (function(){
   var LS_KEY = "exam-study-v1";
   var IMG_KEY = "exam-images-v1";
-  var COLLAPSE_KEY = "exam-collapsed-v1";
+  var CARD_COLLAPSE_KEY = "exam-card-collapsed-v1";
   var TOTAL = 8;
   var TITLES = {
     1:"1. Google 生成式 AI 入门", 2:"2. IBM 人工智能基础", 3:"3. Elements of AI",
@@ -289,7 +306,7 @@
   };
   var state = { status:{} };
   var images = {};
-  var collapsed = {};
+  var cardCollapsed = {};
   try{
     var saved = JSON.parse(localStorage.getItem(LS_KEY));
     if(saved && saved.status) state.status = saved.status;
@@ -301,7 +318,7 @@
       images[k] = Array.isArray(v) ? v : (v ? [v] : []);
     });
   }catch(e){ images = {}; }
-  try{ collapsed = JSON.parse(localStorage.getItem(COLLAPSE_KEY)) || {}; }catch(e){ collapsed = {}; }
+  try{ cardCollapsed = JSON.parse(localStorage.getItem(CARD_COLLAPSE_KEY)) || {}; }catch(e){ cardCollapsed = {}; }
   function saveStatus(){
     try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){}
   }
@@ -309,8 +326,8 @@
     try{ localStorage.setItem(IMG_KEY, JSON.stringify(images)); return true; }
     catch(e){ alert("图片太大了，存不下，换一张小一点的再传"); return false; }
   }
-  function saveCollapsed(){
-    try{ localStorage.setItem(COLLAPSE_KEY, JSON.stringify(collapsed)); }catch(e){}
+  function saveCardCollapsed(){
+    try{ localStorage.setItem(CARD_COLLAPSE_KEY, JSON.stringify(cardCollapsed)); }catch(e){}
   }
   function render(){
     var done = 0, nextId = null;
@@ -369,15 +386,15 @@
       render();
     });
   });
-  document.querySelectorAll("[data-collapse]").forEach(function(btn){
-    var tier = btn.getAttribute("data-collapse");
-    var section = btn.closest(".tier");
-    if(collapsed[tier]){ section.classList.add("collapsed"); btn.textContent = "展开 ▸"; }
+  document.querySelectorAll("[data-card-collapse]").forEach(function(btn){
+    var id = btn.getAttribute("data-card-collapse");
+    var card = btn.closest(".card");
+    if(cardCollapsed[id]){ card.classList.add("collapsed"); btn.textContent = "展开 ▸"; }
     btn.addEventListener("click", function(){
-      var isCollapsed = section.classList.toggle("collapsed");
-      collapsed[tier] = isCollapsed;
+      var isCollapsed = card.classList.toggle("collapsed");
+      cardCollapsed[id] = isCollapsed;
       btn.textContent = isCollapsed ? "展开 ▸" : "收起 ▾";
-      saveCollapsed();
+      saveCardCollapsed();
     });
   });
   document.querySelectorAll("[data-upload]").forEach(function(input){
@@ -386,7 +403,6 @@
       var files = Array.prototype.slice.call(input.files || []);
       if(!files.length) return;
       if(!images[id]) images[id] = [];
-      var pending = files.length;
       files.forEach(function(file){
         var reader = new FileReader();
         reader.onload = function(){
@@ -399,7 +415,6 @@
             canvas.getContext("2d").drawImage(img, 0, 0, w, h);
             images[id].push(canvas.toDataURL("image/jpeg", 0.82));
             if(saveImages()) renderImages();
-            pending--;
           };
           img.src = reader.result;
         };
