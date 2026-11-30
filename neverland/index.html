@@ -18,8 +18,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#FCE0EC">
 <style>
-:root{color-scheme:light dark;--rail-w:200px;--cream:#FFF8E7;--home-bg:linear-gradient(135deg,#FFE9F0 0%,#FFE9F0 38%,#F3ECFF 52%,#FFF6DC 70%,#E4F0FF 100%);--ink:#6B5B7B;--ink-soft:#7A5C9E;--pink-deep:#E86A9A;--lavender:#9B7EDE;--glass-line:rgba(255,255,255,.68);--card-text:#9A8FAB;--frame-bg:#fff;--font-cute:"Baloo 2","ZCOOL KuaiLe",ui-rounded,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;--font-body:"Nunito","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;--yellow-bright:#FCDA65;--yellow-deep:#C9A227;--tint-learn:#6BA5DF;--tint-life:#7FCB9F;--tint-career:#C9A227}
-@media(prefers-color-scheme:dark){:root{--cream:#241D2A;--home-bg:linear-gradient(135deg,#392631 0%,#392631 38%,#302947 52%,#393224 70%,#263546 100%);--ink:#F3EAF8;--ink-soft:#DFD0F0;--glass-line:rgba(255,255,255,.18);--card-text:#D2C3DB;--frame-bg:#241D2A}body{background-color:#392631}}
+:root{color-scheme:light;--rail-w:200px;--cream:#FFF8E7;--home-bg:linear-gradient(135deg,#FFE9F0 0%,#FFE9F0 38%,#F3ECFF 52%,#FFF6DC 70%,#E4F0FF 100%);--ink:#6B5B7B;--ink-soft:#7A5C9E;--pink-deep:#E86A9A;--lavender:#9B7EDE;--glass-line:rgba(255,255,255,.68);--card-text:#9A8FAB;--frame-bg:#fff;--font-cute:"Baloo 2","ZCOOL KuaiLe",ui-rounded,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;--font-body:"Nunito","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;--yellow-bright:#FCDA65;--yellow-deep:#C9A227;--tint-learn:#6BA5DF;--tint-life:#7FCB9F;--tint-career:#C9A227}
 *{margin:0;padding:0;box-sizing:border-box}html,body{width:100%;height:100%}body{font-family:var(--font-body);background-color:#FCE0EC;background-image:var(--home-bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow:hidden}button,a{-webkit-tap-highlight-color:transparent}
 .rail{position:fixed;inset:0 auto 0 0;width:var(--rail-w);background:rgba(255,255,255,.38);backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%);border-right:1px solid rgba(255,255,255,.65);box-shadow:inset -1px 0 0 rgba(255,255,255,.35);display:flex;flex-direction:column;padding:20px 14px;gap:8px;z-index:8;transition:transform .25s cubic-bezier(.34,1.56,.64,1);overflow:hidden}body.rail-collapsed .rail{transform:translateX(-100%)}.rail-head{display:flex;justify-content:flex-end}.rail-fold{border:0;background:none;cursor:pointer;font:700 18px/1 var(--font-cute);color:#C9B6D9;padding:6px 9px;border-radius:9px}.rail-fold:hover{color:var(--lavender);transform:rotate(90deg) scale(1.15)}.rail-title,.rail-item{display:flex;align-items:center;gap:9px;padding:11px 14px;border-radius:18px;font:700 14px/1.25 var(--font-body);color:var(--ink);text-decoration:none;cursor:pointer;white-space:nowrap;background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.65);backdrop-filter:blur(12px) saturate(160%);-webkit-backdrop-filter:blur(12px) saturate(160%);transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .18s ease,color .18s ease,background .18s ease}.rail-title{justify-content:center;font:700 17px var(--font-cute);color:var(--lavender);background:rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 4px 14px rgba(255,182,193,.35)}.rail-item:hover{transform:translateY(-2px) rotate(-1deg);background:rgba(255,255,255,.62);color:var(--pink-deep);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 5px 14px rgba(255,182,193,.4)}.rail-item.active{background:rgba(255,240,244,.7);border-color:rgba(255,182,193,.8);color:var(--pink-deep)}.rico{display:inline-flex;width:1.35em;justify-content:center;font-size:1.05em;flex-shrink:0}.rail-open{display:none;position:fixed;top:14px;left:14px;width:52px;height:52px;z-index:9;border:1px solid rgba(255,255,255,.7);border-radius:18px;background:rgba(255,255,255,.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);cursor:pointer;font-size:27px;line-height:48px;text-align:center;touch-action:none;box-shadow:0 6px 18px rgba(107,91,123,.18)}body.rail-collapsed .rail-open{display:block}
 .spark-bubble{position:fixed;z-index:12;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0%,rgba(255,255,255,.35) 30%,rgba(203,184,255,.3) 62%,rgba(255,182,193,.22) 100%);border:1px solid rgba(255,255,255,.75);box-shadow:0 0 10px rgba(255,255,255,.5),inset 0 0 6px rgba(255,255,255,.5);animation:bubble-rise var(--dur,2s) cubic-bezier(.22,.6,.36,1) forwards}@keyframes bubble-rise{0%{transform:translate(0,0) scale(.25);opacity:0}14%{opacity:.95}70%{opacity:.7}100%{transform:translate(var(--dx,0),var(--dy,-120px)) scale(1);opacity:0}}
@@ -80,12 +79,18 @@ main{flex:1;min-height:0;width:100%;padding-bottom:10px}
 .bedcard img{width:84px;display:block;filter:drop-shadow(0 6px 12px rgba(180,150,90,.28))}
 .career-overlay{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(46,33,62,.30);backdrop-filter:blur(16px) saturate(135%);-webkit-backdrop-filter:blur(16px) saturate(135%)}
 body.work-open .career-overlay{display:flex;animation:overlay-in .2s ease both}
-.career-modal{position:relative;width:min(420px,92vw);border-radius:40px 34px 46px 36px / 34px 46px 36px 40px;padding:30px 22px 22px;max-height:86vh;overflow-y:auto;transform:rotate(-.5deg);box-shadow:0 26px 64px rgba(70,50,90,.34);animation:modal-in .3s cubic-bezier(.34,1.56,.64,1) both}
+.career-modal{position:relative;width:min(420px,92vw);max-height:86vh;overflow-y:auto;animation:modal-in .3s cubic-bezier(.34,1.56,.64,1) both}
 .modal-title{text-align:center;font:800 25px var(--font-cute);color:var(--yellow-bright);margin:0 0 4px}
 .modal-sub{display:block;font:700 11px var(--font-body);color:var(--tint-career);margin-top:3px;letter-spacing:1px}
 .modal-cards{display:flex;flex-direction:column;gap:12px}
-.modal-sec{margin-top:16px}
-.modal-sec-title{font:800 15px var(--font-cute);color:var(--ink);text-align:left;margin:0 0 8px}
+.modal-cols{display:grid;grid-template-columns:1fr;gap:16px}
+.modal-sec{border-radius:30px 38px 32px 40px / 38px 30px 40px 32px;padding:20px 16px 16px}
+.modal-sec.lesson{--sec-accent:var(--lavender)}
+.modal-sec.loading{--sec-accent:var(--pink-deep)}
+.modal-sec.work{--sec-accent:var(--tint-career)}
+.modal-sec-title{font:800 20px var(--font-cute);color:var(--sec-accent);text-align:left;margin:0 2px 12px}
+.modal-sec .ccard .nm{color:var(--sec-accent)}
+.modal-sec .ccard .ds{color:var(--ink-soft)}
 .ccard{border-radius:26px 34px 26px 34px / 34px 26px 34px 26px;padding:14px 12px;text-align:center;text-decoration:none;display:block;background:rgba(255,246,216,.55);border:1.5px solid rgba(255,255,255,.72);transform:rotate(-1deg);color:var(--ink);transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
 .ccard:nth-child(2){transform:rotate(1.2deg)}
 .ccard:hover{transform:rotate(0) translateY(-2px) scale(1.03)}
@@ -131,12 +136,12 @@ main{margin-bottom:0;flex:1;min-height:0}
 .career-zone{position:absolute;top:clamp(26px,6vh,56px);right:clamp(20px,3vw,56px);margin:0;width:auto;z-index:6}
 .bedcard{width:200px}
 .bedcard img{width:170px;filter:drop-shadow(0 8px 14px rgba(180,150,90,.28))}
-.career-modal{width:min(480px,90vw);gap:13px;padding:32px 26px 26px}
+.career-modal{width:min(1120px,94vw)}
+.modal-cols{grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
 .ccard{padding:16px 12px;border-radius:32px 42px 32px 42px / 42px 32px 42px 32px}
 .ccard .nm{font-size:17px}
 .ccard .ds{font-size:11px;margin-top:4px}
 }
-@media(min-width:769px) and (prefers-color-scheme:dark){:root{--home-bg:linear-gradient(180deg,#392631 0%,#392631 38%,#302947 52%,#393224 70%,#263546 100%)}}
 @media(min-width:769px) and (max-width:1150px){
 .bedcard{width:130px}
 .bedcard img{width:104px}
@@ -173,17 +178,17 @@ main{margin-bottom:0;flex:1;min-height:0}
 <button class="bedcard" type="button" id="bedBtn" aria-label="打开猫窝"><img src="assets/dec_bed.png" alt=""></button>
 </div>
 </div></main></div></div><iframe id="frame" title="Neverland 子页面"></iframe></div><div class="scrim" id="scrim"></div>
-<div class="career-overlay" id="careerOverlay" aria-hidden="true"><div class="career-modal glass" id="careerModal" role="dialog" aria-modal="true" aria-label="猫窝"><div class="modal-title">猫窝</div><div class="modal-sec"><div class="modal-sec-title">lesson</div><div class="modal-cards">
+<div class="career-overlay" id="careerOverlay" aria-hidden="true"><div class="career-modal" id="careerModal" role="dialog" aria-modal="true" aria-label="猫窝"><div class="modal-cols"><section class="modal-sec lesson glass"><div class="modal-sec-title">lesson</div><div class="modal-cards">
 <a class="ccard web-card" href="https://gloriaetlaus-coder.github.io/code/"><span class="nm">Code</span><span class="ds" style="display:block">代码自习 · 动手写</span></a>
 <a class="ccard web-card" href="https://gloriaetlaus-coder.github.io/sql/"><span class="nm">SQL</span><span class="ds" style="display:block">每天一课</span></a>
 <a class="ccard web-card" href="https://gloriaetlaus-coder.github.io/chip/"><span class="nm">半导体</span><span class="ds" style="display:block">芯片入门 · 每天三条</span></a>
-</div></div><div class="modal-sec"><div class="modal-sec-title">loading</div><div class="modal-cards">
+</div></section><section class="modal-sec loading glass"><div class="modal-sec-title">loading</div><div class="modal-cards">
 <a class="ccard web-card" href="https://gloriaetlaus-coder.github.io/news/"><span class="nm">News</span><span class="ds" style="display:block">每日简报 · 早报时间</span></a>
 <a class="ccard web-card" href="https://gloriaetlaus-coder.github.io/bless/"><span class="nm">Bless</span><span class="ds" style="display:block">时令小卡 · 每日一翻</span></a>
-</div></div><div class="modal-sec"><div class="modal-sec-title">Work</div><div class="modal-cards">
+</div></section><section class="modal-sec work glass"><div class="modal-sec-title">Work</div><div class="modal-cards">
 <a class="ccard web-card" href="https://gloriaetlaus-coder.github.io/jobkit/job_board.html"><span class="nm">Job Kit</span><span class="ds" style="display:block">求职看板 · 冲鸭</span></a>
 <a class="ccard web-card" href="https://gloriaetlaus-coder.github.io/career/"><span class="nm">Resume</span><span class="ds" style="display:block">个人简历网站 · 我是谁</span></a>
-</div></div></div></div>
+</div></section></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 (function(){var frame=document.getElementById('frame'),home=document.getElementById('home'),railItems=Array.prototype.slice.call(document.querySelectorAll('.rail-item')),openBtn=document.querySelector('.rail-open'),toast=document.getElementById('toast'),careerOverlay=document.getElementById('careerOverlay'),toastTimer=0,dragState=null,suppressClick=false;
