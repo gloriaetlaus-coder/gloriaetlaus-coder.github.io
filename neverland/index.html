@@ -80,10 +80,12 @@ main{flex:1;min-height:0;width:100%;padding-bottom:10px}
 .bedcard img{width:84px;display:block;filter:drop-shadow(0 6px 12px rgba(180,150,90,.28))}
 .career-overlay{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(46,33,62,.30);backdrop-filter:blur(16px) saturate(135%);-webkit-backdrop-filter:blur(16px) saturate(135%)}
 body.work-open .career-overlay{display:flex;animation:overlay-in .2s ease both}
-.career-modal{position:relative;width:min(420px,92vw);border-radius:40px 34px 46px 36px / 34px 46px 36px 40px;padding:30px 22px 22px;transform:rotate(-.5deg);box-shadow:0 26px 64px rgba(70,50,90,.34);animation:modal-in .3s cubic-bezier(.34,1.56,.64,1) both}
-.modal-title{text-align:center;font:800 25px var(--font-cute);color:var(--yellow-bright);margin:0 0 18px}
+.career-modal{position:relative;width:min(420px,92vw);border-radius:40px 34px 46px 36px / 34px 46px 36px 40px;padding:30px 22px 22px;max-height:86vh;overflow-y:auto;transform:rotate(-.5deg);box-shadow:0 26px 64px rgba(70,50,90,.34);animation:modal-in .3s cubic-bezier(.34,1.56,.64,1) both}
+.modal-title{text-align:center;font:800 25px var(--font-cute);color:var(--yellow-bright);margin:0 0 4px}
 .modal-sub{display:block;font:700 11px var(--font-body);color:var(--tint-career);margin-top:3px;letter-spacing:1px}
 .modal-cards{display:flex;flex-direction:column;gap:12px}
+.modal-sec{margin-top:16px}
+.modal-sec-title{font:800 15px var(--font-cute);color:var(--ink);text-align:left;margin:0 0 8px}
 .ccard{border-radius:26px 34px 26px 34px / 34px 26px 34px 26px;padding:14px 12px;text-align:center;text-decoration:none;display:block;background:rgba(255,246,216,.55);border:1.5px solid rgba(255,255,255,.72);transform:rotate(-1deg);color:var(--ink);transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
 .ccard:nth-child(2){transform:rotate(1.2deg)}
 .ccard:hover{transform:rotate(0) translateY(-2px) scale(1.03)}
@@ -99,6 +101,8 @@ body.rail-hidden .rail-open{display:block}
 body.rail-hidden .stage{left:0!important}
 /* ===== 桌面端 ===== */
 @media(min-width:769px){
+:root{--home-bg:linear-gradient(180deg,#FFE9F0 0%,#FFE9F0 38%,#F3ECFF 52%,#FFF6DC 70%,#E4F0FF 100%)}
+.blob{max-width:240px;max-height:240px}
 .wrap{max-width:1280px;padding:0 26px}
 header{margin-top:0;padding-top:clamp(16px,4vh,40px);padding-bottom:clamp(14px,3.4vh,34px)}
 .headline{padding:20px 72px 16px;border-radius:28px}
@@ -132,6 +136,7 @@ main{margin-bottom:0;flex:1;min-height:0}
 .ccard .nm{font-size:17px}
 .ccard .ds{font-size:11px;margin-top:4px}
 }
+@media(min-width:769px) and (prefers-color-scheme:dark){:root{--home-bg:linear-gradient(180deg,#392631 0%,#392631 38%,#302947 52%,#393224 70%,#263546 100%)}}
 @media(min-width:769px) and (max-width:1150px){
 .bedcard{width:130px}
 .bedcard img{width:104px}
@@ -157,25 +162,28 @@ main{margin-bottom:0;flex:1;min-height:0}
 <div class="stage" id="stage"><div id="home"><div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div><div class="blob blob-4"></div><div class="wrap"><header><div class="headline"><span class="pin pin-1">&#10022;</span><span class="pin pin-2">&#10023;</span><h1 aria-label="Neverland"><span>N</span><span>e</span><span>v</span><span>e</span><span>r</span><span>l</span><span>a</span><span>n</span><span>d</span></h1><div class="tagline" aria-hidden="true"><img src="assets/toy_1.png" alt=""><img src="assets/toy_2.png" alt=""><img src="assets/toy_3.png" alt=""><img src="assets/toy_4.png" alt=""></div></div></header><main><div class="land">
 <section class="sec learn"><img class="dec" src="assets/dec_hammock.png" alt=""><div class="frame glass"><div class="head"><span class="en">Learn</span><span class="cn">学习 · keep growing 📚</span></div><div class="grid">
 <a class="chip glass web-card" href="https://gloriaetlaus-coder.github.io/exam/"><span class="ic">📝</span><span><span class="nm">Exam</span><span class="ds" style="display:block">考试清单 · 免费先拿</span></span></a>
-<a class="chip glass web-card" href="https://gloriaetlaus-coder.github.io/code/"><span class="ic">💻</span><span><span class="nm">Code</span><span class="ds" style="display:block">代码自习 · 动手写</span></span></a>
 <a class="chip glass web-card" href="https://gloriaetlaus-coder.github.io/never-speaking/"><span class="ic">💬</span><span><span class="nm">English</span><span class="ds" style="display:block">每日英语 · 开口说</span></span></a>
-<a class="chip glass web-card" href="https://gloriaetlaus-coder.github.io/news/"><span class="ic">📰</span><span><span class="nm">News</span><span class="ds" style="display:block">每日简报 · 早报时间</span></span></a>
-<a class="chip glass web-card" href="https://gloriaetlaus-coder.github.io/sql/"><span class="ic">🗄️</span><span><span class="nm">SQL</span><span class="ds" style="display:block">每天一课</span></span></a>
 </div></div></section>
 <section class="sec life"><img class="dec" src="assets/dec_tower.png" alt=""><div class="frame glass"><div class="head"><span class="en">Life</span><span class="cn">生活 · grow wild 🌱</span></div><div class="grid">
 <a class="chip glass web-card" href="https://gloriaetlaus-coder.github.io/calendar/"><span class="ic">📅</span><span><span class="nm">Calendar</span><span class="ds" style="display:block">聊天月历 · 年度回望</span></span></a>
 <a class="chip glass web-card" href="https://gloriaetlaus-coder.github.io/growth/"><span class="ic">🌱</span><span><span class="nm">Growth</span><span class="ds" style="display:block">生长轨迹 · 慢慢长</span></span></a>
 <a class="chip glass web-card" href="https://gloriaetlaus-coder.github.io/good-day-mvp/"><span class="ic">🪔</span><span><span class="nm">Good Day</span><span class="ds" style="display:block">小工具 · 今天也要开心</span></span></a>
-<button class="chip glass app-card" type="button" data-app="Bless 时令小卡"><span class="ic">🌸</span><span><span class="nm">Bless</span><span class="ds" style="display:block">时令小卡 · 每日一翻</span></span></button>
 </div></div></section>
 <div class="career-zone">
-<button class="bedcard" type="button" id="bedBtn" aria-label="打开 Work 求职板块"><img src="assets/dec_bed.png" alt=""></button>
+<button class="bedcard" type="button" id="bedBtn" aria-label="打开猫窝"><img src="assets/dec_bed.png" alt=""></button>
 </div>
 </div></main></div></div><iframe id="frame" title="Neverland 子页面"></iframe></div><div class="scrim" id="scrim"></div>
-<div class="career-overlay" id="careerOverlay" aria-hidden="true"><div class="career-modal glass" id="careerModal" role="dialog" aria-modal="true" aria-label="Work 求职板块"><div class="modal-title">Work<span class="modal-sub">求职 · 冲鸭 ✦</span></div><div class="modal-cards">
+<div class="career-overlay" id="careerOverlay" aria-hidden="true"><div class="career-modal glass" id="careerModal" role="dialog" aria-modal="true" aria-label="猫窝"><div class="modal-title">猫窝</div><div class="modal-sec"><div class="modal-sec-title">lesson</div><div class="modal-cards">
+<a class="ccard web-card" href="https://gloriaetlaus-coder.github.io/code/"><span class="nm">Code</span><span class="ds" style="display:block">代码自习 · 动手写</span></a>
+<a class="ccard web-card" href="https://gloriaetlaus-coder.github.io/sql/"><span class="nm">SQL</span><span class="ds" style="display:block">每天一课</span></a>
+<a class="ccard web-card" href="https://gloriaetlaus-coder.github.io/chip/"><span class="nm">半导体</span><span class="ds" style="display:block">芯片入门 · 每天三条</span></a>
+</div></div><div class="modal-sec"><div class="modal-sec-title">loading</div><div class="modal-cards">
+<a class="ccard web-card" href="https://gloriaetlaus-coder.github.io/news/"><span class="nm">News</span><span class="ds" style="display:block">每日简报 · 早报时间</span></a>
+<a class="ccard web-card" href="https://gloriaetlaus-coder.github.io/bless/"><span class="nm">Bless</span><span class="ds" style="display:block">时令小卡 · 每日一翻</span></a>
+</div></div><div class="modal-sec"><div class="modal-sec-title">Work</div><div class="modal-cards">
 <a class="ccard web-card" href="https://gloriaetlaus-coder.github.io/jobkit/job_board.html"><span class="nm">Job Kit</span><span class="ds" style="display:block">求职看板 · 冲鸭</span></a>
 <a class="ccard web-card" href="https://gloriaetlaus-coder.github.io/career/"><span class="nm">Resume</span><span class="ds" style="display:block">个人简历网站 · 我是谁</span></a>
-</div></div></div>
+</div></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 (function(){var frame=document.getElementById('frame'),home=document.getElementById('home'),railItems=Array.prototype.slice.call(document.querySelectorAll('.rail-item')),openBtn=document.querySelector('.rail-open'),toast=document.getElementById('toast'),careerOverlay=document.getElementById('careerOverlay'),toastTimer=0,dragState=null,suppressClick=false;
