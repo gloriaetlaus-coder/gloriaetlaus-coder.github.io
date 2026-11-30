@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
+<meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
 <title>Exam 考试清单</title>
 <style>
@@ -12,13 +12,6 @@
     --line:#d8ded9; --shadow:0 1px 3px rgba(20,40,28,.08);
     --hl:#FFD640; --good:#177245; --good-bg:#e2f1e8; --warn:#8a5a00; --warn-bg:#fff3c4;
     --dim:#6b7280;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#10151a; --panel:#181f26; --panel2:#1f2831; --ink:#e6ede9; --muted:#9db0a4;
-      --line:#2c3841; --shadow:0 1px 3px rgba(0,0,0,.4);
-      --good:#4cc38a; --good-bg:#1d2f26; --warn:#ffd166; --warn-bg:#33291b; --dim:#9aa5ad;
-    }
   }
   *{ box-sizing:border-box; }
   html{ -webkit-text-size-adjust:100%; }
@@ -46,7 +39,6 @@
   .chip.hl{ background:var(--hl); border-color:var(--hl); color:#1d2620; font-weight:700; }
   .card p.desc{ margin:6px 0; }
   .card a{ color:#177245; font-weight:600; text-decoration:none; overflow-wrap:anywhere; }
-  @media (prefers-color-scheme: dark){ .card a{ color:#4cc38a; } }
   .card a:hover{ text-decoration:underline; }
   .linkline{ margin:8px 0 0; font-size:15px; }
   .nolink{ color:var(--muted); font-size:14.5px; }
