@@ -4,8 +4,8 @@
   "description": "Thinking Creating Changing",
   "start_url": "https://gloriaetlaus-coder.github.io/neverland/",
   "display": "standalone",
-  "background_color": "#FFE9F0",
-  "theme_color": "#FFE9F0",
+  "background_color": "#FCE0EC",
+  "theme_color": "#FCE0EC",
   "icons": [
     {
       "src": "icon-192.png?v=4",
