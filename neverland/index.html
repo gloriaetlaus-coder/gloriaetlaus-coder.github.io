@@ -207,13 +207,211 @@ main{margin-bottom:0;flex:1;min-height:0}
 <a class="ccard web-card" href="https://gloriaetlaus-coder.github.io/career/"><span class="nm">Resume</span><span class="ds" style="display:block">个人简历网站 · 我是谁</span></a>
 </div></section></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* Neverland 多端同步共享库（内联，见 neverland-sync.js；单文件部署） */
+/* Neverland 多端同步共享库（方案 B）
+ * 用法（每个子站各加 3 处，见 neverland-sync-plan-B）：
+ *   1. 在 </body> 前引入 supabase-js CDN + 本文件
+ *   2. NeverlandSync.init({ app: 'chip', url: SUPABASE_URL, key: SUPABASE_KEY })
+ *   3. 本地保存后调用 NeverlandSync.push(app, localKey, value)
+ *      启动时调用 NeverlandSync.pull(app) 拿云端值，再按各站自己的
+ *      恢复逻辑写回 localStorage 并重渲染
+ *   4. NeverlandSync.subscribe(app, onRemote) 接远端推送
+ *
+ * 行为（照 CRM 已验证的流程，另加两处保护）：
+ * - 先读本地缓存立刻渲染，再拉云端；离线自动降级成本地，状态为 offline
+ * - 本地改动先写缓存，400ms 防抖后 upsert 上云；失败进重试队列
+ * - Realtime 收到推送后防抖重拉，比对 JSON，无变化不重渲染
+ * - 回声抑制：updated_by 是本设备 id 的推送直接忽略，不触发重复写入
+ * - 未上传保护：正在上传 / 上传失败待重试的 key，远端重拉时跳过，
+ *   不覆盖本地改动；冲突按 key 粒度 last-write-wins（updated_at）
+ * - 前端只放 publishable key，绝不放 Service Role Key
+ */
+(function (global) {
+  'use strict';
+
+  var DEVICE_KEY = 'neverland_device_id';
+  var META_PREFIX = 'neverland_sync_meta_';
+
+  function deviceId() {
+    try {
+      var id = localStorage.getItem(DEVICE_KEY);
+      if (!id) {
+        id = 'd_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10);
+        localStorage.setItem(DEVICE_KEY, id);
+      }
+      return id;
+    } catch (e) { return 'd_unknown'; }
+  }
+
+  function hash(s) {
+    var h = 0, i;
+    for (i = 0; i < s.length; i++) { h = ((h << 5) - h + s.charCodeAt(i)) | 0; }
+    return String(h);
+  }
+
+  var Sync = {
+    app: null,
+    client: null,
+    mode: 'connecting', // connecting | online | offline
+    detail: '',
+    channel: null,
+    timers: {},       // key -> debounce timer
+    pending: {},      // key -> { value, tries }
+    remoteTimer: null,
+    lastJSON: {},     // key -> json string last applied
+    meta: {},         // key -> { updated_at, hash }
+
+    init: function (opts) {
+      this.app = opts.app;
+      try {
+        this.meta = JSON.parse(localStorage.getItem(META_PREFIX + this.app) || '{}');
+      } catch (e) { this.meta = {}; }
+      if (!opts.url || !opts.key || opts.url.indexOf('__') === 0) {
+        this.mode = 'offline';
+        this.detail = '未配置 Supabase，使用本机缓存。';
+        return false;
+      }
+      if (!global.supabase) {
+        this.mode = 'offline';
+        this.detail = 'Supabase 客户端库加载失败，已切换本机缓存。';
+        return false;
+      }
+      this.client = global.supabase.createClient(opts.url, opts.key);
+      var self = this;
+      this.client.from('neverland_kv').select('app').limit(1).then(function (res) {
+        if (res.error) {
+          self.mode = 'offline';
+          self.detail = '无法连接云端：' + (res.error.message || res.error) + '。当前为本机模式，数据不会同步。';
+        } else {
+          self.mode = 'online';
+          self.detail = '';
+        }
+        if (opts.onStatus) opts.onStatus(self.mode, self.detail);
+      }).catch(function (e) {
+        self.mode = 'offline';
+        self.detail = '无法连接云端：' + (e.message || e);
+        if (opts.onStatus) opts.onStatus(self.mode, self.detail);
+      });
+      return true;
+    },
+
+    saveMeta: function () {
+      try { localStorage.setItem(META_PREFIX + this.app, JSON.stringify(this.meta)); } catch (e) {}
+    },
+
+    /* 拉取本 app 的全部云端行，返回 { key: { value, updated_at, updated_by } } */
+    pull: function (app) {
+      var self = this;
+      app = app || this.app;
+      if (!this.client || this.mode === 'offline') return Promise.resolve({});
+      return this.client.from('neverland_kv').select('*').eq('app', app)
+        .then(function (res) {
+          if (res.error) throw res.error;
+          var out = {};
+          (res.data || []).forEach(function (r) {
+            out[r.key] = { value: r.value, updated_at: r.updated_at, updated_by: r.updated_by };
+          });
+          return out;
+        });
+    },
+
+    /* 本地改动后调用：先记 pending，防抖 400ms 后 upsert，失败重试两次 */
+    push: function (app, key, value) {
+      var self = this;
+      var json = JSON.stringify(value);
+      this.pending[key] = { app: app, value: value, json: json, tries: 0 };
+      if (this.timers[key]) clearTimeout(this.timers[key]);
+      this.timers[key] = setTimeout(function () { self._flush(key); }, 400);
+    },
+
+    _flush: function (key) {
+      var self = this;
+      var p = this.pending[key];
+      if (!p) return;
+      if (!this.client || this.mode === 'offline') return; // 留在 pending，等重连后由 flushAll 补发
+      var row = {
+        app: p.app, key: key, value: p.value,
+        updated_at: new Date().toISOString(), updated_by: deviceId()
+      };
+      this.client.from('neverland_kv').upsert(row, { onConflict: 'app,key' })
+        .then(function (res) {
+          if (res.error) throw res.error;
+          delete self.pending[key];
+          self.meta[key] = { updated_at: row.updated_at, hash: hash(p.json) };
+          self.lastJSON[key] = p.json;
+          self.saveMeta();
+        })
+        .catch(function (e) {
+          p.tries += 1;
+          if (p.tries <= 2) {
+            self.timers[key] = setTimeout(function () { self._flush(key); }, 2000 * p.tries);
+          } else {
+            console.warn('同步失败，已保留本地改动：' + key, e && e.message || e);
+          }
+        });
+    },
+
+    /* 重连 / 回到 online 后把 pending 的改动补发一遍 */
+    flushAll: function () {
+      var self = this;
+      Object.keys(this.pending).forEach(function (k) { self._flush(k); });
+    },
+
+    /* 订阅远端变化：防抖重拉，只把“云端更新、且本设备没有待上传改动”的 key 交给 onRemote */
+    subscribe: function (app, onRemote) {
+      var self = this;
+      if (!this.client || this.mode === 'offline') return;
+      if (this.channel) { try { this.client.removeChannel(this.channel); } catch (e) {} }
+      this.channel = this.client.channel('neverland-sync-' + app)
+        .on('postgres_changes',
+          { event: '*', schema: 'public', table: 'neverland_kv', filter: 'app=eq.' + app },
+          function (payload) {
+            // 本设备自己刚写上去的回声：不处理，不触发重复写入
+            if (payload && payload.new && payload.new.updated_by === deviceId()) return;
+            self.scheduleRemoteReload(app, onRemote);
+          })
+        .subscribe();
+    },
+
+    scheduleRemoteReload: function (app, onRemote) {
+      var self = this;
+      if (this.remoteTimer) return;
+      this.remoteTimer = setTimeout(function () {
+        self.remoteTimer = null;
+        self.pull(app).then(function (remote) {
+          var changed = {};
+          Object.keys(remote).forEach(function (key) {
+            if (self.pending[key]) return; // 有未上传的本地改动：不覆盖
+            var json = JSON.stringify(remote[key].value);
+            if (self.lastJSON[key] === json) return;
+            var meta = self.meta[key] || {};
+            if (meta.updated_at && remote[key].updated_at &&
+                remote[key].updated_at <= meta.updated_at && meta.hash === hash(json)) return;
+            changed[key] = remote[key];
+            self.lastJSON[key] = json;
+            self.meta[key] = { updated_at: remote[key].updated_at, hash: hash(json) };
+          });
+          if (Object.keys(changed).length) {
+            self.saveMeta();
+            onRemote(changed);
+          }
+        }).catch(function (e) { console.warn('远端同步重拉失败：', e && e.message || e); });
+      }, 600);
+    }
+  };
+
+  global.NeverlandSync = Sync;
+})(window);
+</script>
 <script>
 (function(){var frame=document.getElementById('frame'),home=document.getElementById('home'),railItems=Array.prototype.slice.call(document.querySelectorAll('.rail-item')),openBtn=document.querySelector('.rail-open'),toast=document.getElementById('toast'),careerOverlay=document.getElementById('careerOverlay'),toastTimer=0,dragState=null,suppressClick=false;
 function closeWork(){document.body.classList.remove('work-open');careerOverlay.setAttribute('aria-hidden','true')}
 function openWork(){document.body.classList.add('work-open');careerOverlay.setAttribute('aria-hidden','false')}
 function collapseRail(){document.body.classList.add('rail-collapsed');document.body.classList.remove('rail-temp-expanded')}
-function showTarget(url,railEl){closeWork();try{localStorage.setItem('neverlandLastPage',url)}catch(err){}home.style.display='none';frame.style.display='block';document.body.classList.add('in-frame');if(frame.getAttribute('src')!==url)frame.setAttribute('src',url);railItems.forEach(function(el){el.classList.remove('active')});if(railEl)railEl.classList.add('active');if(window.innerWidth<=768)collapseRail()}
-function showHome(){try{localStorage.setItem('neverlandLastPage','home')}catch(err){}frame.style.display='none';home.style.display='';document.body.classList.remove('in-frame');railItems.forEach(function(el){el.classList.remove('active')});if(window.innerWidth<=768)collapseRail()}
+function showTarget(url,railEl){closeWork();try{localStorage.setItem('neverlandLastPage',url)}catch(err){}if(!applyingRemote){syncPushLastPage(url)}home.style.display='none';frame.style.display='block';document.body.classList.add('in-frame');if(frame.getAttribute('src')!==url)frame.setAttribute('src',url);railItems.forEach(function(el){el.classList.remove('active')});if(railEl)railEl.classList.add('active');if(window.innerWidth<=768)collapseRail()}
+function showHome(){try{localStorage.setItem('neverlandLastPage','home')}catch(err){}if(!applyingRemote){syncPushLastPage('home')}frame.style.display='none';home.style.display='';document.body.classList.remove('in-frame');railItems.forEach(function(el){el.classList.remove('active')});if(window.innerWidth<=768)collapseRail()}
 function findRail(url){return railItems.filter(function(r){return r.getAttribute('data-url')===url})[0]}
 function showToast(appName){window.clearTimeout(toastTimer);toast.textContent='在 Muse App 的构件列表里打开「'+appName+'」';toast.classList.add('show');toastTimer=window.setTimeout(function(){toast.classList.remove('show')},2600)}
 function burstBubbles(x,y){for(var i=0;i<18;i++){(function(delay){window.setTimeout(function(){var b=document.createElement('div'),s=9+Math.random()*24;b.className='spark-bubble';b.style.width=s+'px';b.style.height=s+'px';b.style.left=x+Math.random()*30-15+'px';b.style.top=y+Math.random()*18-9+'px';b.style.setProperty('--dx',Math.random()*100-50+'px');b.style.setProperty('--dy',-80-Math.random()*150+'px');b.style.setProperty('--dur',1.5+Math.random()*1.3+'s');document.body.appendChild(b);window.setTimeout(function(){b.remove()},3200)},delay)})(i*48)}}
@@ -225,11 +423,54 @@ var POS_KEY='neverlandRailOpenPos';
 /* 恢复泡泡位置（贴边锚定：记"离哪条边多近"，换屏幕尺寸/横竖屏也不跑丢） */
 function restoreBubblePos(){try{var saved=JSON.parse(localStorage.getItem(POS_KEY)||'null');if(!saved||!saved.h)return;var bw=openBtn.offsetWidth||52,bh=openBtn.offsetHeight||52,w=window.innerWidth,h=window.innerHeight;var x=(saved.h==='l')?saved.hd:(w-bw-saved.hd);var y=(saved.v==='t')?saved.vd:(h-bh-saved.vd);x=Math.min(Math.max(4,x),w-bw-4);y=Math.min(Math.max(4,y),h-bh-4);openBtn.style.left=x+'px';openBtn.style.top=y+'px'}catch(err){}}
 restoreBubblePos();window.addEventListener('resize',restoreBubblePos);
-function saveBubblePos(){try{var x=parseFloat(openBtn.style.left)||14,y=parseFloat(openBtn.style.top)||14,bw=openBtn.offsetWidth||52,bh=openBtn.offsetHeight||52,w=window.innerWidth,h=window.innerHeight;var halfX=x+bw/2<w/2,halfY=y+bh/2<h/2;localStorage.setItem(POS_KEY,JSON.stringify({h:halfX?'l':'r',hd:halfX?x:(w-x-bw),v:halfY?'t':'b',vd:halfY?y:(h-y-bh)}))}catch(err){}}
-openBtn.addEventListener('pointerdown',function(e){var rect=openBtn.getBoundingClientRect();dragState={startX:e.clientX,startY:e.clientY,origLeft:rect.left,origTop:rect.top,moved:false};try{openBtn.setPointerCapture(e.pointerId)}catch(err){}e.preventDefault()});openBtn.addEventListener('pointermove',function(e){if(!dragState)return;var dx=e.clientX-dragState.startX,dy=e.clientY-dragState.startY;if(!dragState.moved&&Math.abs(dx)<6&&Math.abs(dy)<6)return;dragState.moved=true;var x=Math.min(Math.max(4,dragState.origLeft+dx),window.innerWidth-openBtn.offsetWidth-4);var y=Math.min(Math.max(4,dragState.origTop+dy),window.innerHeight-openBtn.offsetHeight-4);openBtn.style.left=x+'px';openBtn.style.top=y+'px'});function endDrag(){if(dragState&&dragState.moved){suppressClick=true;window.setTimeout(function(){suppressClick=false},80);saveBubblePos()}dragState=null}openBtn.addEventListener('pointerup',endDrag);openBtn.addEventListener('pointercancel',endDrag);openBtn.addEventListener('click',function(e){if(suppressClick){e.preventDefault();e.stopPropagation();return}if(document.body.classList.contains('in-frame'))showHome();else{var rect=openBtn.getBoundingClientRect();burstBubbles(rect.left+rect.width/2,rect.top+rect.height/2)}});
+function saveBubblePos(){try{var x=parseFloat(openBtn.style.left)||14,y=parseFloat(openBtn.style.top)||14,bw=openBtn.offsetWidth||52,bh=openBtn.offsetHeight||52,w=window.innerWidth,h=window.innerHeight;var halfX=x+bw/2<w/2,halfY=y+bh/2<h/2;localStorage.setItem(POS_KEY,JSON.stringify({h:halfX?'l':'r',hd:halfX?x:(w-x-bw),v:halfY?'t':'b',vd:halfY?y:(h-y-bh)}));syncPushRailPos()}catch(err){}}
+openBtn.addEventListener('pointerdown',function(e){var rect=openBtn.getBoundingClientRect();dragState={startX:e.clientX,startY:e.clientY,origLeft:rect.left,origTop:rect.top,moved:false};try{openBtn.setPointerCapture(e.pointerId)}catch(err){}e.preventDefault()});openBtn.addEventListener('pointermove',function(e){if(!dragState)return;var dx=e.clientX-dragState.startX,dy=e.clientY-dragState.startY;if(!dragState.moved&&Math.abs(dx)<6&&Math.abs(dy)<6)return;dragState.moved=true;var x=Math.min(Math.max(4,dragState.origLeft+dx),window.innerWidth-openBtn.offsetWidth-4);var y=Math.min(Math.max(4,dragState.origTop+dy),window.innerHeight-openBtn.offsetHeight-4);openBtn.style.left=x+'px';openBtn.style.top=y+'px'});function endDrag(){if(dragState&&dragState.moved){draggedThisSession=true;suppressClick=true;window.setTimeout(function(){suppressClick=false},80);saveBubblePos()}dragState=null}openBtn.addEventListener('pointerup',endDrag);openBtn.addEventListener('pointercancel',endDrag);openBtn.addEventListener('click',function(e){if(suppressClick){e.preventDefault();e.stopPropagation();return}if(document.body.classList.contains('in-frame'))showHome();else{var rect=openBtn.getBoundingClientRect();burstBubbles(rect.left+rect.width/2,rect.top+rect.height/2)}});
 /* 记忆：上次打开的界面 */
 try{var last=localStorage.getItem('neverlandLastPage');if(last&&last!=='home'&&last.indexOf('https://')===0){showTarget(last,findRail(last))}}catch(err){}
-if(window.innerWidth<=768)collapseRail()})();
+if(window.innerWidth<=768)collapseRail()
+/* ===== 多端同步（Supabase，方案 B）===== */
+var SUPABASE_URL='https://fezwgzkpnidcwhlpmckw.supabase.co';
+var SUPABASE_KEY='sb_publishable_jjmiVqOm5XaLK2rASu_0pg_ehRGw08X';
+var draggedThisSession=false;
+var applyingRemote=false;
+var syncEnabled=false; /* 本地恢复完成、同步初始化后才置 true，避免启动时把旧本地值反写上云 */
+function syncPushLastPage(v){if(!syncEnabled)return;try{if(window.NeverlandSync){NeverlandSync.push('neverland','lastPage',v)}}catch(err){}}
+function syncPushRailPos(){if(!syncEnabled)return;try{var raw=localStorage.getItem(POS_KEY);if(raw&&window.NeverlandSync){NeverlandSync.push('neverland','railPos',JSON.parse(raw))}}catch(err){}}
+function applyRemoteLastPage(v){
+  if(!v||v==='home')return; /* 远端回到首页不强行跳转，只在首页时跟随远端 */
+  if(document.body.classList.contains('in-frame'))return; /* 正看子站时不强行跳转 */
+  if(typeof v!=='string'||v.indexOf('https://')!==0)return;
+  applyingRemote=true;
+  try{localStorage.setItem('neverlandLastPage',v)}catch(err){}
+  try{showTarget(v,findRail(v))}catch(err){}
+  applyingRemote=false;
+}
+function applyRemoteRailPos(obj){
+  if(draggedThisSession)return; /* 本会话拖过按钮，本机位置优先 */
+  if(!obj||!obj.h)return;
+  try{localStorage.setItem(POS_KEY,JSON.stringify(obj))}catch(err){}
+  restoreBubblePos();
+}
+function applyCloudInitial(remote){
+  if(!remote)return;
+  if(remote.railPos)applyRemoteRailPos(remote.railPos.value);
+  if(remote.lastPage)applyRemoteLastPage(remote.lastPage.value);
+}
+function onRemoteSync(changed){
+  if(!changed)return;
+  if(changed.railPos)applyRemoteRailPos(changed.railPos.value);
+  if(changed.lastPage)applyRemoteLastPage(changed.lastPage.value);
+}
+if(window.NeverlandSync){
+  try{
+    NeverlandSync.init({app:'neverland',url:SUPABASE_URL,key:SUPABASE_KEY});
+    syncEnabled=true;
+    NeverlandSync.pull('neverland').then(function(remote){applyCloudInitial(remote)}).catch(function(){});
+    NeverlandSync.subscribe('neverland',onRemoteSync);
+    window.addEventListener('online',function(){try{NeverlandSync.flushAll()}catch(err){}});
+  }catch(err){}
+}
+})();
 </script>
 <script>
 /* 图标自愈：若日后改动误删了 head 里的图标配置，页面加载时自动补回（勿删） */
