@@ -373,7 +373,7 @@
     </div>
   </section>
 
-  <footer>进度会同步到云端，换设备打开也能看到；图片只存在本机，换设备就没了。<span id="syncStatus">云端：连接中…</span></footer>
+  <footer>进度会同步到云端，换设备打开也能看到；图片只存在本机，换设备就没了。</footer>
 </div>
 
 <div class="lightbox" id="lightbox" hidden>
@@ -537,7 +537,10 @@ var SUPABASE_KEY = 'sb_publishable_jjmiVqOm5XaLK2rASu_0pg_ehRGw08X';
     /* 订阅远端变化：防抖重拉，只把“云端更新、且本设备没有待上传改动”的 key 交给 onRemote */
     subscribe: function (app, onRemote) {
       var self = this;
-      if (!this.client || this.mode === 'offline') return;
+      if (!this.client || this.mode === 'offline') {
+        if (!this._subRetry) { var s2 = this; this._subRetry = setTimeout(function(){ s2._subRetry = null; s2.subscribe(app, onRemote); }, 3000); }
+        return;
+      }
       if (this.channel) { try { this.client.removeChannel(this.channel); } catch (e) {} }
       this.channel = this.client.channel('neverland-sync-' + app)
         .on('postgres_changes',
@@ -748,16 +751,7 @@ var SUPABASE_KEY = 'sb_publishable_jjmiVqOm5XaLK2rASu_0pg_ehRGw08X';
     if (row) return "remote";
     return "none";
   }
-  function updateSyncStatus(){
-    var el = document.getElementById("syncStatus");
-    if (!el || !window.NeverlandSync) return;
-    el.textContent = NeverlandSync.mode === "online" ? "云端：已连接"
-      : NeverlandSync.mode === "offline" ? "云端：离线，仅本机"
-      : "云端：连接中…";
-  }
-  if (window.NeverlandSync) {
-    NeverlandSync.init({ app: "exam", url: SUPABASE_URL, key: SUPABASE_KEY,
-      onStatus: function(){ updateSyncStatus(); } });
+  function refreshExamFromCloud(){
     NeverlandSync.pull("exam").then(function (remote) {
       var changed = {};
       var r1 = seedOrApply(remote, LS_KEY, hasLocalStatus, function(){ return JSON.parse(JSON.stringify(state)); });
@@ -765,9 +759,16 @@ var SUPABASE_KEY = 'sb_publishable_jjmiVqOm5XaLK2rASu_0pg_ehRGw08X';
       var r2 = seedOrApply(remote, CARD_COLLAPSE_KEY, hasLocalCollapsed, function(){ return JSON.parse(JSON.stringify(cardCollapsed)); });
       if (r2 === "remote" && remote[CARD_COLLAPSE_KEY]) changed[CARD_COLLAPSE_KEY] = remote[CARD_COLLAPSE_KEY];
       if (Object.keys(changed).length) applyRemoteExam(changed);
-      NeverlandSync.subscribe("exam", applyRemoteExam);
-      updateSyncStatus();
-    }).catch(function () { updateSyncStatus(); });
+    }).catch(function () {});
+  }
+  if (window.NeverlandSync) {
+    NeverlandSync.init({ app: "exam", url: SUPABASE_URL, key: SUPABASE_KEY });
+    refreshExamFromCloud();
+    NeverlandSync.subscribe("exam", applyRemoteExam);
+    // Realtime 万一没接上，20 秒兜底重拉 + 回到页面时重拉，Firefox 不用等几分钟
+    setInterval(refreshExamFromCloud, 20000);
+    window.addEventListener("focus", refreshExamFromCloud);
+    document.addEventListener("visibilitychange", function(){ if(!document.hidden) refreshExamFromCloud(); });
   }
 })();
 </script>
