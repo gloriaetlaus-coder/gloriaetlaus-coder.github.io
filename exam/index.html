@@ -373,7 +373,7 @@
     </div>
   </section>
 
-  <footer>进度会同步到云端，换设备打开也能看到；图片只存在本机，换设备就没了。</footer>
+  <footer>进度会同步到云端，换设备打开也能看到；图片只存在本机，换设备就没了。<span id="syncStatus">云端：连接中…</span></footer>
 </div>
 
 <div class="lightbox" id="lightbox" hidden>
@@ -736,15 +736,38 @@ var SUPABASE_KEY = 'sb_publishable_jjmiVqOm5XaLK2rASu_0pg_ehRGw08X';
   renderImages();
 
   // ---- Supabase 多端同步（离线时照旧本地模式；exam-images-v1 不同步） ----
+  // 首次迁移保护：部署前已有的本地进度，打开页面就要播种上云，
+  // 不能只等用户改一次下拉才上传，否则另一台设备永远拉不到。
+  function hasLocalStatus(){ return state && state.status && Object.keys(state.status).length > 0; }
+  function hasLocalCollapsed(){ return cardCollapsed && Object.keys(cardCollapsed).length > 0; }
+  function seedOrApply(remote, key, hasLocal, pushValue){
+    var row = remote[key];
+    var meta = (window.NeverlandSync.meta && window.NeverlandSync.meta[key]) || null;
+    if (!row && hasLocal()) { NeverlandSync.push("exam", key, pushValue()); return "seeded"; }
+    if (row && hasLocal() && !meta) { NeverlandSync.push("exam", key, pushValue()); return "seeded"; }
+    if (row) return "remote";
+    return "none";
+  }
+  function updateSyncStatus(){
+    var el = document.getElementById("syncStatus");
+    if (!el || !window.NeverlandSync) return;
+    el.textContent = NeverlandSync.mode === "online" ? "云端：已连接"
+      : NeverlandSync.mode === "offline" ? "云端：离线，仅本机"
+      : "云端：连接中…";
+  }
   if (window.NeverlandSync) {
-    NeverlandSync.init({ app: "exam", url: SUPABASE_URL, key: SUPABASE_KEY });
+    NeverlandSync.init({ app: "exam", url: SUPABASE_URL, key: SUPABASE_KEY,
+      onStatus: function(){ updateSyncStatus(); } });
     NeverlandSync.pull("exam").then(function (remote) {
       var changed = {};
-      if (remote[LS_KEY]) changed[LS_KEY] = remote[LS_KEY];
-      if (remote[CARD_COLLAPSE_KEY]) changed[CARD_COLLAPSE_KEY] = remote[CARD_COLLAPSE_KEY];
+      var r1 = seedOrApply(remote, LS_KEY, hasLocalStatus, function(){ return JSON.parse(JSON.stringify(state)); });
+      if (r1 === "remote" && remote[LS_KEY]) changed[LS_KEY] = remote[LS_KEY];
+      var r2 = seedOrApply(remote, CARD_COLLAPSE_KEY, hasLocalCollapsed, function(){ return JSON.parse(JSON.stringify(cardCollapsed)); });
+      if (r2 === "remote" && remote[CARD_COLLAPSE_KEY]) changed[CARD_COLLAPSE_KEY] = remote[CARD_COLLAPSE_KEY];
       if (Object.keys(changed).length) applyRemoteExam(changed);
       NeverlandSync.subscribe("exam", applyRemoteExam);
-    }).catch(function () {});
+      updateSyncStatus();
+    }).catch(function () { updateSyncStatus(); });
   }
 })();
 </script>
