@@ -373,7 +373,7 @@
     </div>
   </section>
 
-  <footer>进度和图片只存在你自己的浏览器里，别人看不到，换设备就没了。</footer>
+  <footer>进度会同步到云端，换设备打开也能看到；图片只存在本机，换设备就没了。</footer>
 </div>
 
 <div class="lightbox" id="lightbox" hidden>
@@ -381,6 +381,206 @@
   <button class="lightbox-close" type="button" id="lightboxClose" aria-label="关闭">✕</button>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+var SUPABASE_URL = 'https://fezwgzkpnidcwhlpmckw.supabase.co';
+var SUPABASE_KEY = 'sb_publishable_jjmiVqOm5XaLK2rASu_0pg_ehRGw08X';
+/* Neverland 多端同步共享库（方案 B）
+ * 用法（每个子站各加 3 处，见 neverland-sync-plan-B）：
+ *   1. 在 </body> 前引入 supabase-js CDN + 本文件
+ *   2. NeverlandSync.init({ app: 'chip', url: SUPABASE_URL, key: SUPABASE_KEY })
+ *   3. 本地保存后调用 NeverlandSync.push(app, localKey, value)
+ *      启动时调用 NeverlandSync.pull(app) 拿云端值，再按各站自己的
+ *      恢复逻辑写回 localStorage 并重渲染
+ *   4. NeverlandSync.subscribe(app, onRemote) 接远端推送
+ *
+ * 行为（照 CRM 已验证的流程，另加两处保护）：
+ * - 先读本地缓存立刻渲染，再拉云端；离线自动降级成本地，状态为 offline
+ * - 本地改动先写缓存，400ms 防抖后 upsert 上云；失败进重试队列
+ * - Realtime 收到推送后防抖重拉，比对 JSON，无变化不重渲染
+ * - 回声抑制：updated_by 是本设备 id 的推送直接忽略，不触发重复写入
+ * - 未上传保护：正在上传 / 上传失败待重试的 key，远端重拉时跳过，
+ *   不覆盖本地改动；冲突按 key 粒度 last-write-wins（updated_at）
+ * - 前端只放 publishable key，绝不放 Service Role Key
+ */
+(function (global) {
+  'use strict';
+
+  var DEVICE_KEY = 'neverland_device_id';
+  var META_PREFIX = 'neverland_sync_meta_';
+
+  function deviceId() {
+    try {
+      var id = localStorage.getItem(DEVICE_KEY);
+      if (!id) {
+        id = 'd_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10);
+        localStorage.setItem(DEVICE_KEY, id);
+      }
+      return id;
+    } catch (e) { return 'd_unknown'; }
+  }
+
+  function hash(s) {
+    var h = 0, i;
+    for (i = 0; i < s.length; i++) { h = ((h << 5) - h + s.charCodeAt(i)) | 0; }
+    return String(h);
+  }
+
+  var Sync = {
+    app: null,
+    client: null,
+    mode: 'connecting', // connecting | online | offline
+    detail: '',
+    channel: null,
+    timers: {},       // key -> debounce timer
+    pending: {},      // key -> { value, tries }
+    remoteTimer: null,
+    lastJSON: {},     // key -> json string last applied
+    meta: {},         // key -> { updated_at, hash }
+
+    init: function (opts) {
+      this.app = opts.app;
+      try {
+        this.meta = JSON.parse(localStorage.getItem(META_PREFIX + this.app) || '{}');
+      } catch (e) { this.meta = {}; }
+      if (!opts.url || !opts.key || opts.url.indexOf('__') === 0) {
+        this.mode = 'offline';
+        this.detail = '未配置 Supabase，使用本机缓存。';
+        return false;
+      }
+      if (!global.supabase) {
+        this.mode = 'offline';
+        this.detail = 'Supabase 客户端库加载失败，已切换本机缓存。';
+        return false;
+      }
+      this.client = global.supabase.createClient(opts.url, opts.key);
+      var self = this;
+      this.client.from('neverland_kv').select('app').limit(1).then(function (res) {
+        if (res.error) {
+          self.mode = 'offline';
+          self.detail = '无法连接云端：' + (res.error.message || res.error) + '。当前为本机模式，数据不会同步。';
+        } else {
+          self.mode = 'online';
+          self.detail = '';
+        }
+        if (opts.onStatus) opts.onStatus(self.mode, self.detail);
+      }).catch(function (e) {
+        self.mode = 'offline';
+        self.detail = '无法连接云端：' + (e.message || e);
+        if (opts.onStatus) opts.onStatus(self.mode, self.detail);
+      });
+      return true;
+    },
+
+    saveMeta: function () {
+      try { localStorage.setItem(META_PREFIX + this.app, JSON.stringify(this.meta)); } catch (e) {}
+    },
+
+    /* 拉取本 app 的全部云端行，返回 { key: { value, updated_at, updated_by } } */
+    pull: function (app) {
+      var self = this;
+      app = app || this.app;
+      if (!this.client || this.mode === 'offline') return Promise.resolve({});
+      return this.client.from('neverland_kv').select('*').eq('app', app)
+        .then(function (res) {
+          if (res.error) throw res.error;
+          var out = {};
+          (res.data || []).forEach(function (r) {
+            out[r.key] = { value: r.value, updated_at: r.updated_at, updated_by: r.updated_by };
+          });
+          return out;
+        });
+    },
+
+    /* 本地改动后调用：先记 pending，防抖 400ms 后 upsert，失败重试两次 */
+    push: function (app, key, value) {
+      var self = this;
+      var json = JSON.stringify(value);
+      this.pending[key] = { app: app, value: value, json: json, tries: 0 };
+      if (this.timers[key]) clearTimeout(this.timers[key]);
+      this.timers[key] = setTimeout(function () { self._flush(key); }, 400);
+    },
+
+    _flush: function (key) {
+      var self = this;
+      var p = this.pending[key];
+      if (!p) return;
+      if (!this.client || this.mode === 'offline') return; // 留在 pending，等重连后由 flushAll 补发
+      var row = {
+        app: p.app, key: key, value: p.value,
+        updated_at: new Date().toISOString(), updated_by: deviceId()
+      };
+      this.client.from('neverland_kv').upsert(row, { onConflict: 'app,key' })
+        .then(function (res) {
+          if (res.error) throw res.error;
+          delete self.pending[key];
+          self.meta[key] = { updated_at: row.updated_at, hash: hash(p.json) };
+          self.lastJSON[key] = p.json;
+          self.saveMeta();
+        })
+        .catch(function (e) {
+          p.tries += 1;
+          if (p.tries <= 2) {
+            self.timers[key] = setTimeout(function () { self._flush(key); }, 2000 * p.tries);
+          } else {
+            console.warn('同步失败，已保留本地改动：' + key, e && e.message || e);
+          }
+        });
+    },
+
+    /* 重连 / 回到 online 后把 pending 的改动补发一遍 */
+    flushAll: function () {
+      var self = this;
+      Object.keys(this.pending).forEach(function (k) { self._flush(k); });
+    },
+
+    /* 订阅远端变化：防抖重拉，只把“云端更新、且本设备没有待上传改动”的 key 交给 onRemote */
+    subscribe: function (app, onRemote) {
+      var self = this;
+      if (!this.client || this.mode === 'offline') return;
+      if (this.channel) { try { this.client.removeChannel(this.channel); } catch (e) {} }
+      this.channel = this.client.channel('neverland-sync-' + app)
+        .on('postgres_changes',
+          { event: '*', schema: 'public', table: 'neverland_kv', filter: 'app=eq.' + app },
+          function (payload) {
+            // 本设备自己刚写上去的回声：不处理，不触发重复写入
+            if (payload && payload.new && payload.new.updated_by === deviceId()) return;
+            self.scheduleRemoteReload(app, onRemote);
+          })
+        .subscribe();
+    },
+
+    scheduleRemoteReload: function (app, onRemote) {
+      var self = this;
+      if (this.remoteTimer) return;
+      this.remoteTimer = setTimeout(function () {
+        self.remoteTimer = null;
+        self.pull(app).then(function (remote) {
+          var changed = {};
+          Object.keys(remote).forEach(function (key) {
+            if (self.pending[key]) return; // 有未上传的本地改动：不覆盖
+            var json = JSON.stringify(remote[key].value);
+            if (self.lastJSON[key] === json) return;
+            var meta = self.meta[key] || {};
+            if (meta.updated_at && remote[key].updated_at &&
+                remote[key].updated_at <= meta.updated_at && meta.hash === hash(json)) return;
+            changed[key] = remote[key];
+            self.lastJSON[key] = json;
+            self.meta[key] = { updated_at: remote[key].updated_at, hash: hash(json) };
+          });
+          if (Object.keys(changed).length) {
+            self.saveMeta();
+            onRemote(changed);
+          }
+        }).catch(function (e) { console.warn('远端同步重拉失败：', e && e.message || e); });
+      }, 600);
+    }
+  };
+
+  global.NeverlandSync = Sync;
+})(window);
+
+</script>
 <script>
 (function(){
   var LS_KEY = "exam-study-v1";
@@ -409,6 +609,7 @@
   try{ cardCollapsed = JSON.parse(localStorage.getItem(CARD_COLLAPSE_KEY)) || {}; }catch(e){ cardCollapsed = {}; }
   function saveStatus(){
     try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){}
+    if (window.NeverlandSync) NeverlandSync.push("exam", LS_KEY, state);
   }
   function saveImages(){
     try{ localStorage.setItem(IMG_KEY, JSON.stringify(images)); return true; }
@@ -416,6 +617,26 @@
   }
   function saveCardCollapsed(){
     try{ localStorage.setItem(CARD_COLLAPSE_KEY, JSON.stringify(cardCollapsed)); }catch(e){}
+    if (window.NeverlandSync) NeverlandSync.push("exam", CARD_COLLAPSE_KEY, cardCollapsed);
+  }
+  // 远端同步：只写本地缓存 + 重渲染，不回推（共享库已做回声抑制）；图片不同步
+  function applyRemoteExam(changed){
+    if (changed[LS_KEY] && changed[LS_KEY].value && changed[LS_KEY].value.status) {
+      state.status = changed[LS_KEY].value.status;
+      try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){}
+    }
+    if (changed[CARD_COLLAPSE_KEY] && changed[CARD_COLLAPSE_KEY].value) {
+      cardCollapsed = changed[CARD_COLLAPSE_KEY].value;
+      try{ localStorage.setItem(CARD_COLLAPSE_KEY, JSON.stringify(cardCollapsed)); }catch(e){}
+      document.querySelectorAll("[data-card-collapse]").forEach(function(btn){
+        var id = btn.getAttribute("data-card-collapse");
+        var card = btn.closest(".card");
+        if (!card) return;
+        card.classList.toggle("collapsed", !!cardCollapsed[id]);
+        btn.textContent = cardCollapsed[id] ? "展开 ▸" : "收起 ▾";
+      });
+    }
+    render();
   }
   function render(){
     var done = 0, nextId = null;
@@ -513,6 +734,18 @@
   });
   render();
   renderImages();
+
+  // ---- Supabase 多端同步（离线时照旧本地模式；exam-images-v1 不同步） ----
+  if (window.NeverlandSync) {
+    NeverlandSync.init({ app: "exam", url: SUPABASE_URL, key: SUPABASE_KEY });
+    NeverlandSync.pull("exam").then(function (remote) {
+      var changed = {};
+      if (remote[LS_KEY]) changed[LS_KEY] = remote[LS_KEY];
+      if (remote[CARD_COLLAPSE_KEY]) changed[CARD_COLLAPSE_KEY] = remote[CARD_COLLAPSE_KEY];
+      if (Object.keys(changed).length) applyRemoteExam(changed);
+      NeverlandSync.subscribe("exam", applyRemoteExam);
+    }).catch(function () {});
+  }
 })();
 </script>
 </body>
