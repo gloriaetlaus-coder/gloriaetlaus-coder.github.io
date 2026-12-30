@@ -37,6 +37,9 @@
   .tier-free{ background:#e9f5ec; }
   .tier-cheap{ background:#fff7d6; }
   .tier-later{ background:#e9eefb; }
+  .tier-market{ background:#fdeef4; }
+  .tier-lang{ background:#e6f4f1; }
+  .tier-upgrade{ background:#f3eafd; }
   .tier-head{ display:flex; align-items:center; gap:10px; margin-bottom:14px; }
   .tier-head h2{ font-size:20px; margin:0; display:flex; flex-wrap:wrap; align-items:center; column-gap:10px; row-gap:2px; }
   .tier-note{ color:var(--muted); font-size:14.5px; font-weight:600; display:inline-flex; align-items:center; }
@@ -81,13 +84,13 @@
 <div class="wrap">
   <header class="page-head">
     <h1>Exam 考试清单</h1>
-    <span class="lede-inline">8 个考试，先拿免费的，再看便宜正规的，贵的先放放。</span>
+    <span class="lede-inline">19 个考试，AI 的在上面，市场、语言、升值证在下面分开排。</span>
   </header>
 
   <section class="card">
     <div class="progress-row">
       <div class="bar"><i id="barFill"></i></div>
-      <span class="progress-txt" id="progressTxt">已拿到 0 / 8</span>
+      <span class="progress-txt" id="progressTxt">已拿到 0 / 19</span>
     </div>
     <p class="next" id="nextLine">下一个该考：<b>1. Google 生成式 AI 入门</b></p>
   </section>
@@ -373,6 +376,355 @@
     </div>
   </section>
 
+
+  <section class="tier tier-market" data-tier="market">
+    <div class="tier-head">
+      <h2>市场技能证 <span class="tier-note">9–13，跟上面 AI 证书分开，入职头半年先拿免费的。</span></h2>
+    </div>
+    <div class="tier-body">
+  <article class="card" data-id="9">
+    <div class="card-head">
+      <select class="status-select" aria-label="9. HubSpot AEO Fundamentals 状态">
+        <option value="未开始">⬜ 未开始</option>
+        <option value="进行中">🔄 进行中</option>
+        <option value="已拿到">✅ 已拿到</option>
+      </select>
+      <h3>9. HubSpot AEO Fundamentals</h3>
+      <a class="full-url" href="https://offers.hubspot.com/academy-aeo-certifications" target="_blank" rel="noopener">https://offers.hubspot.com/academy-aeo-certifications</a>
+      <span class="card-badge">📜 证书</span>
+      <button class="card-collapse" type="button" data-card-collapse="9" aria-label="折叠 9. HubSpot AEO Fundamentals">收起 ▾</button>
+    </div>
+    <div class="card-body">
+      <div class="meta"><span class="chip">HubSpot Academy</span><span class="chip hl">免费</span><span class="chip">约2小时20分钟</span><span class="chip">有效期2年</span></div>
+      <p class="desc">AEO 和 GEO 讲的是同一件事：让 AI 回答问题时愿意引用你。HubSpot 把课叫 AEO，国内公司和老板嘴里叫 GEO，简历上两个词都写。</p>
+      <div class="steps">
+        <h4>怎么考，一步一步来</h4>
+        <ol>
+          <li>点上面链接，免费注册 HubSpot Academy 账号。</li>
+          <li>选 AEO Fundamentals（基础版），别选 Implementing AEO With HubSpot，那个要付费版 HubSpot 才能做练习。</li>
+          <li>7 节课按顺序学完，重点看 AI 怎么挑引用来源、内容怎么写才容易被引用、引用率怎么测。</li>
+          <li>做完结尾考试拿证书，截图存这里，领英也能挂。</li>
+        </ol>
+      </div>
+      <div class="badge-upload">
+        <div class="badge-grid" data-preview="9"></div>
+        <label class="upload-btn">📷 上传图片<input type="file" accept="image/*" multiple data-upload="9"></label>
+      </div>
+    </div>
+  </article>
+  <article class="card" data-id="10">
+    <div class="card-head">
+      <select class="status-select" aria-label="10. HubSpot 内容获客三件套 状态">
+        <option value="未开始">⬜ 未开始</option>
+        <option value="进行中">🔄 进行中</option>
+        <option value="已拿到">✅ 已拿到</option>
+      </select>
+      <h3>10. HubSpot 内容获客三件套</h3>
+      <a class="full-url" href="https://academy.hubspot.com/courses/digital-marketing?obref=obinsite" target="_blank" rel="noopener">https://academy.hubspot.com/courses/digital-marketing?obref=obinsite</a>
+      <span class="card-badge">📜 证书</span>
+      <button class="card-collapse" type="button" data-card-collapse="10" aria-label="折叠 10. HubSpot 内容获客三件套">收起 ▾</button>
+    </div>
+    <div class="card-body">
+      <div class="meta"><span class="chip">HubSpot Academy</span><span class="chip hl">免费</span><span class="chip">每门约4–8小时</span><span class="chip">有效期约2年</span></div>
+      <p class="desc">Inbound Marketing、Content Marketing、Email Marketing 三门，讲内容获客、线索培育和邮件运营，补从媒介执行往整体 marketing 走的那块。</p>
+      <div class="steps">
+        <h4>怎么考，一步一步来</h4>
+        <ol>
+          <li>在 HubSpot Academy 里依次搜 Inbound Marketing、Content Marketing、Email Marketing。</li>
+          <li>一门一门来，先 Inbound 打底，再 Content，最后 Email。</li>
+          <li>每门学完做结尾考试，证书截图存这里。</li>
+        </ol>
+      </div>
+      <div class="badge-upload">
+        <div class="badge-grid" data-preview="10"></div>
+        <label class="upload-btn">📷 上传图片<input type="file" accept="image/*" multiple data-upload="10"></label>
+      </div>
+    </div>
+  </article>
+  <article class="card" data-id="11">
+    <div class="card-head">
+      <select class="status-select" aria-label="11. Google Analytics 4（GA4）认证 状态">
+        <option value="未开始">⬜ 未开始</option>
+        <option value="进行中">🔄 进行中</option>
+        <option value="已拿到">✅ 已拿到</option>
+      </select>
+      <h3>11. Google Analytics 4（GA4）认证</h3>
+      <a class="full-url" href="https://skillshop.exceedlms.com/widgets/google_skillshop/welcome" target="_blank" rel="noopener">https://skillshop.exceedlms.com/widgets/google_skillshop/welcome</a>
+      <span class="card-badge">🎖️ 认证</span>
+      <button class="card-collapse" type="button" data-card-collapse="11" aria-label="折叠 11. Google Analytics 4（GA4）认证">收起 ▾</button>
+    </div>
+    <div class="card-body">
+      <div class="meta"><span class="chip">Google Skillshop</span><span class="chip hl">免费</span><span class="chip">考试50题75分钟</span><span class="chip">有效期12个月</span></div>
+      <p class="desc">官网建好以后向老板证明流量从哪来、哪些页面带来咨询，靠的就是 GA4。先把官网数据接上再考，学的东西马上能用。</p>
+      <div class="steps">
+        <h4>怎么考，一步一步来</h4>
+        <ol>
+          <li>点上面链接，用个人 Google 账号登录 Skillshop。</li>
+          <li>搜 Google Analytics Certification，先把配套课程过一遍。</li>
+          <li>考试 50 道选择题、75 分钟，80 分过，免费，没过隔天能重考。</li>
+          <li>证书有效期 12 个月，到期重考一次续上。</li>
+        </ol>
+      </div>
+      <div class="badge-upload">
+        <div class="badge-grid" data-preview="11"></div>
+        <label class="upload-btn">📷 上传图片<input type="file" accept="image/*" multiple data-upload="11"></label>
+      </div>
+    </div>
+  </article>
+  <article class="card" data-id="12">
+    <div class="card-head">
+      <select class="status-select" aria-label="12. Google Ads Search 认证 状态">
+        <option value="未开始">⬜ 未开始</option>
+        <option value="进行中">🔄 进行中</option>
+        <option value="已拿到">✅ 已拿到</option>
+      </select>
+      <h3>12. Google Ads Search 认证</h3>
+      <a class="full-url" href="https://skillshop.exceedlms.com/widgets/google_skillshop/welcome" target="_blank" rel="noopener">https://skillshop.exceedlms.com/widgets/google_skillshop/welcome</a>
+      <span class="card-badge">🎖️ 认证</span>
+      <button class="card-collapse" type="button" data-card-collapse="12" aria-label="折叠 12. Google Ads Search 认证">收起 ▾</button>
+    </div>
+    <div class="card-body">
+      <div class="meta"><span class="chip">Google Skillshop</span><span class="chip hl">免费</span><span class="chip">约3–4小时</span><span class="chip">有效期12个月</span></div>
+      <p class="desc">搜索广告的逻辑跟百度 SEM 相通，海外岗也认。排在 GA4 后面，国内战场先以百度和 GEO 为主。</p>
+      <div class="steps">
+        <h4>怎么考，一步一步来</h4>
+        <ol>
+          <li>在 Skillshop 里搜 Google Ads Search Certification。</li>
+          <li>先看配套学习模块，重点是关键词、出价和广告文案。</li>
+          <li>考试约 50 题、80 分过，免费，有效期 12 个月。</li>
+        </ol>
+      </div>
+      <div class="badge-upload">
+        <div class="badge-grid" data-preview="12"></div>
+        <label class="upload-btn">📷 上传图片<input type="file" accept="image/*" multiple data-upload="12"></label>
+      </div>
+    </div>
+  </article>
+  <article class="card" data-id="13">
+    <div class="card-head">
+      <select class="status-select" aria-label="13. 全媒体运营师（四级·流量运营） 状态">
+        <option value="未开始">⬜ 未开始</option>
+        <option value="进行中">🔄 进行中</option>
+        <option value="已拿到">✅ 已拿到</option>
+      </select>
+      <h3>13. 全媒体运营师（四级·流量运营）</h3>
+      <a class="full-url" href="https://rsj.sh.gov.cn/cmsres/9b/9ba19f490cd44fb5bfbdd4f6dd028308/0c1f7bca8e3905c87c234f8f6edbecbb.pdf" target="_blank" rel="noopener">https://rsj.sh.gov.cn/cmsres/9b/9ba19f490cd44fb5bfbdd4f6dd028308/0c1f7bca8e3905c87c234f8f6edbecbb.pdf</a>
+      <span class="card-badge">📜 证书</span>
+      <button class="card-collapse" type="button" data-card-collapse="13" aria-label="折叠 13. 全媒体运营师（四级·流量运营）">收起 ▾</button>
+    </div>
+    <div class="card-body">
+      <div class="meta"><span class="chip">职业技能等级证书</span><span class="chip">培训费另算</span><span class="chip">上海补贴目录B类</span><span class="chip">三级以后再冲</span></div>
+      <p class="desc">国内这张主要图上海的技能补贴和居住证积分。8 年媒介经验够报四级，三级要相关工作满 10 年或四级后再满 4 年，先四级、以后冲三级。</p>
+      <div class="steps">
+        <h4>怎么考，一步一步来</h4>
+        <ol>
+          <li>上面链接是上海市人社局 2026 年补贴目录，全媒体运营师在 B 类，报名前先确认当年目录还在。</li>
+          <li>只报能在技能人才评价全国联网系统查到的职业技能等级证书，培训机构自己发的结业证不要。</li>
+          <li>报名前问清总费用，减掉补贴后净花多少，净成本太高就放弃。</li>
+          <li>方向选流量运营，跟接下来做官网和内容获客最贴。</li>
+        </ol>
+      </div>
+      <div class="badge-upload">
+        <div class="badge-grid" data-preview="13"></div>
+        <label class="upload-btn">📷 上传图片<input type="file" accept="image/*" multiple data-upload="13"></label>
+      </div>
+    </div>
+  </article>
+    </div>
+  </section>
+
+  <section class="tier tier-lang" data-tier="lang">
+    <div class="tier-head">
+      <h2>语言证书 <span class="tier-note">14–16，英语管赚钱，韩语管差异化，一次主攻一条。</span></h2>
+    </div>
+    <div class="tier-body">
+  <article class="card" data-id="14">
+    <div class="card-head">
+      <select class="status-select" aria-label="14. 雅思培训类（General Training） 状态">
+        <option value="未开始">⬜ 未开始</option>
+        <option value="进行中">🔄 进行中</option>
+        <option value="已拿到">✅ 已拿到</option>
+      </select>
+      <h3>14. 雅思培训类（General Training）</h3>
+      <a class="full-url" href="https://ielts.neea.cn/" target="_blank" rel="noopener">https://ielts.neea.cn/</a>
+      <span class="card-badge">📜 证书</span>
+      <button class="card-collapse" type="button" data-card-collapse="14" aria-label="折叠 14. 雅思培训类（General Training）">收起 ▾</button>
+    </div>
+    <div class="card-body">
+      <div class="meta"><span class="chip">IELTS</span><span class="chip">报名费¥1990</span><span class="chip">目标6.5–7分</span><span class="chip">成绩有效期2年</span></div>
+      <p class="desc">海外远程、新加坡或迪拜区域岗、以后移民都认这张。有效期只有两年，等真准备投海外岗了再考，别提前考完放过期。</p>
+      <div class="steps">
+        <h4>怎么考，一步一步来</h4>
+        <ol>
+          <li>报名只走上面这个教育部教育考试院的雅思报名网站。</li>
+          <li>类别选培训类（General Training），跟学术类分开，别选错。</li>
+          <li>先做一套真题摸底，听说读写哪块最弱先补哪块，写作和口语通常是拉分项。</li>
+          <li>目标总分 6.5 起步，7 分更稳。</li>
+        </ol>
+      </div>
+      <div class="badge-upload">
+        <div class="badge-grid" data-preview="14"></div>
+        <label class="upload-btn">📷 上传图片<input type="file" accept="image/*" multiple data-upload="14"></label>
+      </div>
+    </div>
+  </article>
+  <article class="card" data-id="15">
+    <div class="card-head">
+      <select class="status-select" aria-label="15. BEC 高级（剑桥商务英语） 状态">
+        <option value="未开始">⬜ 未开始</option>
+        <option value="进行中">🔄 进行中</option>
+        <option value="已拿到">✅ 已拿到</option>
+      </select>
+      <h3>15. BEC 高级（剑桥商务英语）</h3>
+      <a class="full-url" href="https://bec.neea.cn/" target="_blank" rel="noopener">https://bec.neea.cn/</a>
+      <span class="card-badge">📜 证书</span>
+      <button class="card-collapse" type="button" data-card-collapse="15" aria-label="折叠 15. BEC 高级（剑桥商务英语）">收起 ▾</button>
+    </div>
+    <div class="card-body">
+      <div class="meta"><span class="chip">剑桥·教育部教育考试院</span><span class="chip">报名费¥910</span><span class="chip">一年只考一次</span><span class="chip">听说读写都考</span></div>
+      <p class="desc">内容全是商务场景，花小钱证明商务英语。短板是现在只在中国考、一年一次，海外雇主认不认看对方。跟雅思二选一，别同时备考。</p>
+      <div class="steps">
+        <h4>怎么考，一步一步来</h4>
+        <ol>
+          <li>上面链接看当年公告，报名窗口通常只有一周左右，错过等一年。</li>
+          <li>级别选高级（Higher），报名费 910 元，网上支付。</li>
+          <li>备考重点是商务邮件、报告写作和口语讨论，都是工作里真用得上的。</li>
+        </ol>
+      </div>
+      <div class="badge-upload">
+        <div class="badge-grid" data-preview="15"></div>
+        <label class="upload-btn">📷 上传图片<input type="file" accept="image/*" multiple data-upload="15"></label>
+      </div>
+    </div>
+  </article>
+  <article class="card" data-id="16">
+    <div class="card-head">
+      <select class="status-select" aria-label="16. 韩语 TOPIK I 状态">
+        <option value="未开始">⬜ 未开始</option>
+        <option value="进行中">🔄 进行中</option>
+        <option value="已拿到">✅ 已拿到</option>
+      </select>
+      <h3>16. 韩语 TOPIK I</h3>
+      <a class="full-url" href="https://topik-main.neea.cn/" target="_blank" rel="noopener">https://topik-main.neea.cn/</a>
+      <span class="card-badge">📜 证书</span>
+      <button class="card-collapse" type="button" data-card-collapse="16" aria-label="折叠 16. 韩语 TOPIK I">收起 ▾</button>
+    </div>
+    <div class="card-body">
+      <div class="meta"><span class="chip">TOPIK</span><span class="chip">报名费约¥400</span><span class="chip">只考听力+阅读</span><span class="chip">成绩有效期2年</span></div>
+      <p class="desc">只考听读，正好贴合听力强、不会写的情况，先拿 2 级当差异化标签。写作补上来以后再考虑含作文的 TOPIK II。</p>
+      <div class="steps">
+        <h4>怎么考，一步一步来</h4>
+        <ol>
+          <li>上面链接看当年安排，一般一年两次，报名前核对最新通知。</li>
+          <li>TOPIK I 听力 30 题、阅读 40 题，总分 200，140 分是 2 级。</li>
+          <li>备考先把韩文字母和基础语法过一遍，听力是强项，阅读速度是关键。</li>
+        </ol>
+      </div>
+      <div class="badge-upload">
+        <div class="badge-grid" data-preview="16"></div>
+        <label class="upload-btn">📷 上传图片<input type="file" accept="image/*" multiple data-upload="16"></label>
+      </div>
+    </div>
+  </article>
+    </div>
+  </section>
+
+  <section class="tier tier-upgrade" data-tier="upgrade">
+    <div class="tier-head">
+      <h2>升值证·以后再说 <span class="tier-note">17–19，工作稳定一两年后看目标岗位三选一。</span></h2>
+    </div>
+    <div class="tier-body">
+  <article class="card" data-id="17">
+    <div class="card-head">
+      <select class="status-select" aria-label="17. PMP 项目管理 状态">
+        <option value="未开始">⬜ 未开始</option>
+        <option value="进行中">🔄 进行中</option>
+        <option value="已拿到">✅ 已拿到</option>
+      </select>
+      <h3>17. PMP 项目管理</h3>
+      <a class="full-url" href="https://event.chinapmp.cn" target="_blank" rel="noopener">https://event.chinapmp.cn</a>
+      <span class="card-badge">🎖️ 认证</span>
+      <button class="card-collapse" type="button" data-card-collapse="17" aria-label="折叠 17. PMP 项目管理">收起 ▾</button>
+    </div>
+    <div class="card-body">
+      <div class="meta"><span class="chip">PMI</span><span class="chip">初考费¥3900+培训费</span><span class="chip">本科需36个月项目经验</span><span class="chip">有效期3年</span></div>
+      <p class="desc">以后往 GTM、项目统筹、带团队方向走最对口。贵，等收入稳了、项目经历能讲成完整故事了再考。</p>
+      <div class="steps">
+        <h4>怎么考，一步一步来</h4>
+        <ol>
+          <li>先确认资格：本科加近十年内 36 个月领导项目的经验，再加 35 小时培训。</li>
+          <li>培训只找 PMI 授权机构，价格两千多到四千，问清含不含续证学分服务。</li>
+          <li>英文报名在 PMI 官网，中文报名在上面这个基金会网站，顺序别反。</li>
+          <li>总成本大概六千五到八千，预算留足再启动。</li>
+        </ol>
+      </div>
+      <div class="badge-upload">
+        <div class="badge-grid" data-preview="17"></div>
+        <label class="upload-btn">📷 上传图片<input type="file" accept="image/*" multiple data-upload="17"></label>
+      </div>
+    </div>
+  </article>
+  <article class="card" data-id="18">
+    <div class="card-head">
+      <select class="status-select" aria-label="18. Salesforce Account Engagement Specialist 状态">
+        <option value="未开始">⬜ 未开始</option>
+        <option value="进行中">🔄 进行中</option>
+        <option value="已拿到">✅ 已拿到</option>
+      </select>
+      <h3>18. Salesforce Account Engagement Specialist</h3>
+      <a class="full-url" href="https://trailheadacademy.salesforce.com/certificate/exam-engagement-specialist---MC-201" target="_blank" rel="noopener">https://trailheadacademy.salesforce.com/certificate/exam-engagement-specialist---MC-201</a>
+      <span class="card-badge">🎖️ 认证</span>
+      <button class="card-collapse" type="button" data-card-collapse="18" aria-label="折叠 18. Salesforce Account Engagement Specialist">收起 ▾</button>
+    </div>
+    <div class="card-body">
+      <div class="meta"><span class="chip">Salesforce</span><span class="chip">考试费$200（约¥1440）</span><span class="chip">建议先用6–12个月</span><span class="chip">每年维护一次</span></div>
+      <p class="desc">海外 B2B 公司的营销自动化系统。没摸过系统硬考，面试一问就露馅，等真决定冲海外 marketing operations 再上。</p>
+      <div class="steps">
+        <h4>怎么考，一步一步来</h4>
+        <ol>
+          <li>先在 Trailhead 免费学 Account Engagement 的基础模块。</li>
+          <li>找机会在真实或练习环境里搭表单、落地页、线索评分和自动化流程。</li>
+          <li>用熟了再报上面这个考试，60 题 90 分钟，72 分过。</li>
+        </ol>
+      </div>
+      <div class="badge-upload">
+        <div class="badge-grid" data-preview="18"></div>
+        <label class="upload-btn">📷 上传图片<input type="file" accept="image/*" multiple data-upload="18"></label>
+      </div>
+    </div>
+  </article>
+  <article class="card" data-id="19">
+    <div class="card-head">
+      <select class="status-select" aria-label="19. Microsoft PL-300 Power BI 状态">
+        <option value="未开始">⬜ 未开始</option>
+        <option value="进行中">🔄 进行中</option>
+        <option value="已拿到">✅ 已拿到</option>
+      </select>
+      <h3>19. Microsoft PL-300 Power BI</h3>
+      <a class="full-url" href="https://learn.microsoft.com/en-gb/credentials/certifications/data-analyst-associate/?practice-assessment-type=certification" target="_blank" rel="noopener">https://learn.microsoft.com/en-gb/credentials/certifications/data-analyst-associate/?practice-assessment-type=certification</a>
+      <span class="card-badge">🎖️ 认证</span>
+      <button class="card-collapse" type="button" data-card-collapse="19" aria-label="折叠 19. Microsoft PL-300 Power BI">收起 ▾</button>
+    </div>
+    <div class="card-body">
+      <div class="meta"><span class="chip">Microsoft</span><span class="chip">考试费$165（约¥1190）</span><span class="chip">考试100分钟</span><span class="chip">每年免费续证</span></div>
+      <p class="desc">做数据看板和报表，接得上学过的 SQL。官网和线索数据攒起来以后，这张能把数据复盘能力变成可验证的标签。</p>
+      <div class="steps">
+        <h4>怎么考，一步一步来</h4>
+        <ol>
+          <li>先在 Microsoft Learn 免费学 Power BI 学习路径，重点是 Power Query 和 DAX 公式。</li>
+          <li>拿自己工作的真实数据练一个看板，边做边学。</li>
+          <li>准备好了在上面页面约 Pearson VUE 考试，700 分过，有效期一年、续证免费。</li>
+        </ol>
+      </div>
+      <div class="badge-upload">
+        <div class="badge-grid" data-preview="19"></div>
+        <label class="upload-btn">📷 上传图片<input type="file" accept="image/*" multiple data-upload="19"></label>
+      </div>
+    </div>
+  </article>
+    </div>
+  </section>
+
   <footer>进度会同步到云端，换设备打开也能看到；图片只存在本机，换设备就没了。</footer>
 </div>
 
@@ -589,11 +941,22 @@ var SUPABASE_KEY = 'sb_publishable_jjmiVqOm5XaLK2rASu_0pg_ehRGw08X';
   var LS_KEY = "exam-study-v1";
   var IMG_KEY = "exam-images-v1";
   var CARD_COLLAPSE_KEY = "exam-card-collapsed-v1";
-  var TOTAL = 8;
+  var TOTAL = 19;
   var TITLES = {
     1:"1. Google 生成式 AI 入门", 2:"2. IBM 人工智能基础", 3:"3. Elements of AI",
     4:"4. Kaggle Learn 小课", 5:"5. Google 机器学习速成课", 6:"6. 软考·初级程序员",
-    7:"7. 微软 Azure AI Fundamentals（AI-901）", 8:"8. AWS 认证 AI 从业者"
+    7:"7. 微软 Azure AI Fundamentals（AI-901）", 8:"8. AWS 认证 AI 从业者",
+    9:"9. HubSpot AEO Fundamentals",
+    10:"10. HubSpot 内容获客三件套",
+    11:"11. Google Analytics 4（GA4）认证",
+    12:"12. Google Ads Search 认证",
+    13:"13. 全媒体运营师（四级·流量运营）",
+    14:"14. 雅思培训类（General Training）",
+    15:"15. BEC 高级（剑桥商务英语）",
+    16:"16. 韩语 TOPIK I",
+    17:"17. PMP 项目管理",
+    18:"18. Salesforce Account Engagement Specialist",
+    19:"19. Microsoft PL-300 Power BI"
   };
   var state = { status:{} };
   var images = {};
